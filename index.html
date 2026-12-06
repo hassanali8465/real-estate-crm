@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b5d4b">
+<meta name="theme-color" content="#12372a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Maskan CRM</title>
+<title>Estate OS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <style>
-:root{--brand:#0b5d4b;--brand2:#0f7a63;--tint:#e6f2ee;--gold:#c8963e;--bg:#f3f4f0;--card:#fff;--ink:#14201c;--mut:#66736d;--line:#e6e9e3;--red:#c0392b;--amb:#b7791f;--blue:#2b6cb0;--r:16px;--sh:0 1px 2px rgba(20,32,28,.06),0 8px 24px rgba(20,32,28,.06)}
+:root{--brand:#12372a;--brand2:#1d5c45;--tint:#e8f1ec;--gold:#c8963e;--bg:#f4f5f1;--card:#fff;--ink:#14201c;--mut:#66736d;--line:#e4e8e2;--red:#c0392b;--r:16px;--sh:0 1px 2px rgba(20,32,28,.06),0 8px 24px rgba(20,32,28,.06)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
 body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
 a{color:inherit}
 .ic{width:20px;height:20px;flex:none}
 .layout{display:flex;min-height:100vh}
-.side{width:240px;background:linear-gradient(180deg,#0b5d4b,#083f33);color:#fff;padding:18px 14px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.side{width:236px;background:linear-gradient(180deg,#12372a,#0a2018);color:#fff;padding:18px 14px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;margin:2px 6px 22px}
 .mark{width:34px;height:34px;border-radius:10px;background:var(--gold);color:#2a1d05;display:grid;place-items:center;font-weight:800}
 .side nav{display:flex;flex-direction:column;gap:4px}
@@ -32,21 +32,21 @@ a{color:inherit}
 .top{display:none}
 main{padding:26px;max-width:1120px;margin:0 auto}
 .pad{padding:30px}
-h1{margin:0;font-size:26px;letter-spacing:-.02em;font-weight:800}
-h2{font-size:17px;margin:24px 0 10px;font-weight:700}
+h1{margin:0;font-size:25px;letter-spacing:-.02em;font-weight:800}
+h2{font-size:16px;margin:22px 0 10px;font-weight:700}
 h3{margin:0 0 10px;font-size:15px;font-weight:700}
-.sub{color:var(--mut);margin:2px 0 18px}
-.card{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:var(--sh);border:1px solid var(--line)}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:16px}
+.sub{color:var(--mut);margin:2px 0 16px}
+.card{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:var(--sh);border:1px solid var(--line)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-bottom:14px}
 .g2{display:grid;gap:12px;grid-template-columns:1fr 1fr}
-.kpi{padding:16px;border-radius:var(--r);background:var(--card);box-shadow:var(--sh);border:1px solid var(--line)}
+.kpi{padding:15px;border-radius:var(--r);background:var(--card);box-shadow:var(--sh);border:1px solid var(--line)}
 .kpi span{color:var(--mut);font-size:13px;font-weight:600}
-.kpi b{display:block;font-size:28px;letter-spacing:-.02em;margin-top:4px}
+.kpi b{display:block;font-size:26px;letter-spacing:-.02em;margin-top:3px}
 .kpi small{color:var(--mut)}
 .kpi.alert b{color:var(--red)}
 .row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .row.l{justify-content:flex-start}
-.muted{color:var(--mut)}.small{font-size:12.5px}.red{color:var(--red)}.amb{color:var(--amb)}.ok{color:var(--brand2)}
+.muted{color:var(--mut)}.small{font-size:12.5px}.red{color:var(--red)}.ok{color:var(--brand2)}
 .cols{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
 button,.btn{background:var(--brand);color:#fff;border:0;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-family:inherit}
 button:hover,.btn:hover{background:var(--brand2)}
@@ -55,19 +55,20 @@ button.ghost:hover,.btn.ghost:hover{background:var(--tint)}
 .btn.wa,button.wa{background:#1fa855}
 button.danger{background:#fff;color:var(--red);border:1px solid #f0c9c4}
 button.sm,.btn.sm{padding:7px 11px;font-size:12.5px;border-radius:10px}
+button.big{padding:15px 18px;font-size:15px}
 input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;margin:4px 0 12px;color:var(--ink)}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--brand2);outline-offset:0;border-color:transparent}
 label{display:block;font-size:12.5px;color:var(--mut);font-weight:600}
 table{width:100%;border-collapse:collapse;font-size:14px}
-td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+td,th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
 th{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
 .badge{font-size:11.5px;padding:3px 9px;border-radius:99px;background:#eef0ec;font-weight:700;white-space:nowrap;display:inline-block}
 .s-new{background:#e4ebff;color:#2a4bb0}.s-contacted{background:#fff1d2;color:#8a5a00}.s-visit{background:#dcf1f6;color:#0b6178}
 .s-negotiation{background:#f1e4ff;color:#6a2fb0}.s-booked{background:#d9f4e3;color:#0b6b3a}.s-lost{background:#fde3e0;color:#a52a1f}
 .t-hot{background:#ffe1d6;color:#b3380f}.t-warm{background:#fff1d2;color:#8a5a00}.t-cold{background:#e3eef8;color:#2b5b8a}
-.p-Available{background:#d9f4e3;color:#0b6b3a}.p-Reserved{background:#fff1d2;color:#8a5a00}.p-Booked{background:#e4ebff;color:#2a4bb0}.p-Sold{background:#eee;color:#555}
+.u-available{background:#d9f4e3;color:#0b6b3a}.u-held{background:#fff1d2;color:#8a5a00}.u-booked{background:#e4ebff;color:#2a4bb0}.u-sold{background:#eee;color:#555}.u-blocked{background:#fde3e0;color:#a52a1f}
 .chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
-.chip{background:#fff;border:1px solid var(--line);color:var(--ink);padding:7px 13px;border-radius:99px;font-size:13px;font-weight:600}
+.chip{background:#fff;border:1px solid var(--line);color:var(--ink);padding:8px 13px;border-radius:99px;font-size:13px;font-weight:600}
 .chip:hover{background:var(--tint)}
 .chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
 .bar{height:9px;background:#e9ece6;border-radius:99px;overflow:hidden}
@@ -76,13 +77,9 @@ th{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.04
 .lead:hover{border-color:var(--brand2)}
 .lead.due{border-left:4px solid var(--red)}
 .avatar{width:42px;height:42px;border-radius:50%;background:var(--tint);color:var(--brand);display:grid;place-items:center;font-weight:800;flex:none}
-.board{display:grid;grid-auto-flow:column;grid-auto-columns:268px;gap:12px;overflow-x:auto;padding-bottom:10px}
-.col{background:#eceee8;border-radius:var(--r);padding:10px}
-.col h4{margin:2px 4px 10px;font-size:13px;display:flex;justify-content:space-between}
-.col .card{padding:12px;margin-bottom:8px;box-shadow:none}
 .hero{display:grid;grid-template-columns:1.1fr 1fr;min-height:100vh}
-.hero .l{background:linear-gradient(160deg,#0b5d4b,#062f26);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:center}
-.hero .l h1{font-size:40px;line-height:1.1;margin:14px 0}
+.hero .l{background:linear-gradient(160deg,#12372a,#07170f);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:center}
+.hero .l h1{font-size:38px;line-height:1.1;margin:14px 0}
 .hero .l li{margin:10px 0;color:#cfe5de}
 .hero .r{display:grid;place-items:center;padding:24px}
 .authbox{width:min(400px,100%)}
@@ -90,26 +87,28 @@ th{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.04
 .tabs2{display:flex;background:#e9ece6;border-radius:12px;padding:4px;margin-bottom:16px}
 .tabs2 button{flex:1;background:transparent;color:var(--mut)}
 .tabs2 button.on{background:#fff;color:var(--ink);box-shadow:var(--sh)}
-.center{max-width:460px;margin:40px auto;padding:0 16px}
+.center{max-width:480px;margin:40px auto;padding:0 16px}
 .modalbg{position:fixed;inset:0;background:rgba(10,20,16,.5);display:flex;align-items:center;justify-content:center;padding:14px;z-index:30}
 .modal{background:#fff;border-radius:20px;padding:20px;width:min(580px,100%);max-height:92vh;overflow:auto}
 .toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#14201c;color:#fff;padding:11px 18px;border-radius:12px;z-index:60;max-width:92%;font-weight:600}
 .tabs{display:none}
 .fab{display:none}
-.empty{text-align:center;color:var(--mut);padding:26px}
+.empty{text-align:center;color:var(--mut);padding:24px}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.act .btn,.act button{justify-content:center;padding:15px}
 @media (max-width:860px){
   .side{display:none}
   .top{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:var(--brand);color:#fff;font-weight:800;position:sticky;top:0;z-index:20}
   main{padding:16px 14px 110px}
-  h1{font-size:22px}
+  h1{font-size:21px}
   .tabs{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:25}
   .tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;text-decoration:none;color:var(--mut);padding:6px 0}
   .tabs a.on{color:var(--brand)}
-  .fab{display:grid;place-items:center;position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;box-shadow:0 8px 20px rgba(11,93,75,.4);z-index:26;padding:0}
+  .fab{display:grid;place-items:center;position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;box-shadow:0 8px 20px rgba(18,55,42,.4);z-index:26;padding:0}
   .fab .ic{width:26px;height:26px}
   .hero{grid-template-columns:1fr}
-  .hero .l{padding:30px 22px;min-height:auto}
-  .hero .l h1{font-size:28px}
+  .hero .l{padding:28px 22px}
+  .hero .l h1{font-size:27px}
   .g2{grid-template-columns:1fr}
   .grid{grid-template-columns:1fr 1fr}
   .toast{bottom:150px}
@@ -119,23 +118,18 @@ th{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.04
 </head>
 <body>
 <div id="app"><div class="pad muted">Loading...</div></div>
-
 <script>
 /* ===================== SETUP ===================== */
-const SUPABASE_URL = 'https://qprluxidaautmcykkwwv.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_kVbFvorBAO6Is_vF8X9OMQ_YfRG9Qvq';
+const SUPABASE_URL = 'https://qfegpxraxkwopfnhsxmg.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_2ebcx62GP0R9lWP7ntaOdQ_HK9lgXEY';
 /* ================================================= */
-
-const CFG_BAD = !SUPABASE_URL || !SUPABASE_KEY || SUPABASE_URL.startsWith('PASTE') || SUPABASE_KEY.startsWith('PASTE');
-const sb = supabase.createClient(SUPABASE_URL.replace(/\/rest\/v1\/?$/, '').replace(/\/$/, ''), SUPABASE_KEY);
-const S = { user: null, profile: null, agency: null, team: [] };
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const S = { user: null, p: null, ag: null, team: [] };
 const STAGES = [['new','New'],['contacted','Contacted'],['visit','Site visit'],['negotiation','Negotiation'],['booked','Booked'],['lost','Lost']];
-const PTYPES = ['Plot','House','Flat','Shop','Commercial'];
-const PSTAT = ['Available','Reserved','Booked','Sold'];
-const SOURCES = ['Walk-in','Referral','Zameen.com','OLX','Facebook','Instagram','Billboard','Phone call','Website form','Other'];
+const KINDS = ['Plot','House','Flat','Shop','Commercial'];
+const SOURCES = ['Walk-in','Referral','Zameen.com','OLX','Facebook','Instagram','Billboard','Phone call','Broker','Other'];
 const TEMPS = [['hot','Hot'],['warm','Warm'],['cold','Cold']];
-
-/* ---------- icons ---------- */
+const ROLES = ['manager','agent','accounts','broker'];
 const IC = {
   today:'<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
   leads:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.2c2.2.6 3.5 2.4 3.5 5.8"/>',
@@ -147,6 +141,7 @@ const IC = {
   more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',
   phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
   wa:'<path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z"/>',
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
   plus:'<path d="M12 5v14M5 12h14"/>'
 };
 const icon = k => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
@@ -159,22 +154,22 @@ const money = n => 'PKR ' + Number(n || 0).toLocaleString('en-PK');
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const today = () => ymd(new Date());
 const addDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(d); };
-const addMonths = (s, i) => { const [y,m,dd] = s.split('-').map(Number); return ymd(new Date(y, m - 1 + i, dd)); };
 const normPhone = p => { let d = String(p || '').replace(/\D/g,''); if (d.startsWith('00')) d = d.slice(2);
   if (d.startsWith('0')) d = '92' + d.slice(1); else if (d.length === 10 && d.startsWith('3')) d = '92' + d; return d; };
-const showPhone = p => { const d = String(p || ''); return d.startsWith('92') && d.length >= 12 ? '0' + d.slice(2) : d; };
 const waLink = (p, text) => 'https://wa.me/' + normPhone(p) + (text ? '?text=' + encodeURIComponent(text) : '');
-const telLink = p => 'tel:+' + normPhone(p);
 const first = n => String(n || '').split(' ')[0];
 const stageLabel = k => (STAGES.find(s => s[0] === k) || [k, k])[1];
 const opts = (list, sel) => list.map(o => `<option ${o === sel ? 'selected' : ''}>${esc(o)}</option>`).join('');
-const agentName = id => id ? ((S.team.find(t => t.id === id) || {}).full_name || '-') : 'Unassigned';
+const nameOf = id => id ? ((S.team.find(t => t.id === id) || {}).full_name || '-') : 'Unassigned';
 const ago = ts => { if (!ts) return ''; const m = Math.max(0, Math.round((Date.now() - new Date(ts)) / 60000));
   return m < 60 ? m + 'm' : m < 1440 ? Math.round(m / 60) + 'h' : Math.round(m / 1440) + 'd'; };
 const daysLate = d => Math.max(0, Math.round((new Date(today()) - new Date(d)) / 86400000));
-const sumAmt = a => a.reduce((s, x) => s + Number(x.amount || 0), 0);
+const sum = (a, k = 'amount') => a.reduce((s, x) => s + Number(x[k] || 0), 0);
+const fdt = ts => ts ? new Date(ts).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+const isMgr = () => ['owner','manager'].includes(S.p.role);
 const go = h => { if (location.hash === '#/' + h) route(); else location.hash = '#/' + h; };
-function toast(msg){ const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3000); }
+const homeFor = r => r === 'broker' ? 'leads' : r === 'accounts' ? 'payments' : 'today';
+function toast(msg){ const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3200); }
 function modal(html){
   const bg = document.createElement('div'); bg.className = 'modalbg';
   bg.innerHTML = `<div class="modal">${html}</div>`;
@@ -184,116 +179,135 @@ function modal(html){
 }
 function csvText(rows){ return rows.map(r => r.map(c => { const s = String(c ?? ''); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s; }).join(',')).join('\r\n'); }
 function download(name, text){ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + text], { type: 'text/csv;charset=utf-8' })); a.download = name; a.click(); }
-function parseCSV(text){
-  const rows = []; let row = [], cell = '', q = false;
-  for (let i = 0; i < text.length; i++){
-    const c = text[i], n = text[i+1];
-    if (q){ if (c === '"' && n === '"'){ cell += '"'; i++; } else if (c === '"') q = false; else cell += c; }
-    else if (c === '"') q = true;
-    else if (c === ','){ row.push(cell); cell = ''; }
-    else if (c === '\n' || c === '\r'){ if (c === '\r' && n === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
-    else cell += c;
-  }
-  if (cell || row.length){ row.push(cell); rows.push(row); }
-  return rows.filter(r => r.some(x => x.trim() !== ''));
+function voice(inputId, lang){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return toast('Voice typing is not supported in this browser. Use Chrome.');
+  const r = new SR(); r.lang = lang; r.interimResults = false;
+  r.onresult = e => { const el = document.getElementById(inputId); el.value = (el.value ? el.value + ' ' : '') + e.results[0][0].transcript; };
+  r.onerror = () => toast('Could not hear you. Try again.');
+  r.start(); toast('Listening...');
 }
-async function loadTeam(){ const { data } = await sb.from('profiles').select('id,full_name,role,active').order('full_name'); S.team = data || []; }
-async function upd(id, patch){
-  const { error } = await sb.from('leads').update(patch).eq('id', id);
-  if (error) { toast(error.message); return false; } return true;
+async function loadTeam(){
+  const { data } = await sb.from('profiles').select('id,full_name,role,active,commission_pct').order('full_name'); S.team = data || [];
 }
 async function logAct(leadId, kind, note){
-  await sb.from('activities').insert({ agency_id: S.profile.agency_id, lead_id: leadId, agent_id: S.user.id, kind, note });
+  await sb.from('activities').insert({ agency_id: S.p.agency_id, lead_id: leadId, actor_id: S.user.id, kind, note });
 }
-// First real contact = speed-to-lead clock stops
-async function touch(l){ if (!l.first_contact_at){ l.first_contact_at = new Date().toISOString(); await sb.from('leads').update({ first_contact_at: l.first_contact_at }).eq('id', l.id); } }
-function wa(kind, l, extra){
-  const me = S.profile.full_name, ag = S.agency.name, f = first(l.name);
+async function upd(id, patch){
+  const { error } = await sb.from('leads').update(patch).eq('id', id);
+  if (error){ toast(error.message); return false; } return true;
+}
+function msg(kind, l, extra){
+  const me = S.p.full_name, ag = S.ag.name, f = first(l.name);
+  let x = extra; if (kind === 'due'){ try { x = JSON.parse(extra); } catch (e) { x = {}; } }
   const T = {
     intro: `Assalam o Alaikum ${f}, main ${me} ${ag} se bol raha hoon. Aap ne property ke baray mein enquiry ki thi. Kya abhi baat ho sakti hai?`,
-    visit: `Assalam o Alaikum ${f}, aap ki site visit ${extra || ''} ko plan hai. Please time confirm kar dein. Shukriya. - ${ag}`,
-    property: extra ? `Assalam o Alaikum ${f}, ${extra.title}${extra.project ? ', ' + extra.project : ''}${extra.block ? ' ' + extra.block : ''}${extra.size ? ', size ' + extra.size : ''}, price ${money(extra.price)}. Visit plan karna chahein to bata dein. - ${ag}` : '',
-    due: `Assalam o Alaikum ${f}, aap ki ${money(extra && extra.amount)} ki installment ${extra && extra.due_date} ko due hai. Meharbani karke payment kar dein. Shukriya. - ${ag}`,
-    receipt: `Assalam o Alaikum ${f}, aap ki ${money(extra && extra.amount)} ki payment mil gayi hai. Shukriya! - ${ag}`,
-    plan: `Assalam o Alaikum ${f}, aap ki payment plan ka link: ${extra}`
+    visit: `Assalam o Alaikum ${f}, aap ki site visit ${x || ''} ko plan hai. Please time confirm kar dein. Shukriya. - ${ag}`,
+    due: `Assalam o Alaikum ${f}, aap ki ${money(x && x.balance)} ki installment ${x && x.due_date} ko due hai. Meharbani karke payment kar dein. Shukriya. - ${ag}`,
+    plan: `Assalam o Alaikum ${f}, aap ki payment plan ka link: ${x}`
   };
-  return waLink(l.phone, T[kind]);
+  return T[kind];
+}
+// The phone number is fetched only at the moment of calling. It is logged and rate-limited.
+let LM = {};
+async function reach(leadId, mode, kind, extra){
+  const l = LM[leadId] || { name: '' };
+  const w = mode === 'wa' ? window.open('', '_blank') : null;
+  const { data: num, error } = await sb.rpc('call_number', { p_lead: leadId });
+  if (error){ if (w) w.close(); return toast(error.message); }
+  if (mode === 'wa'){ const u = waLink(num, msg(kind || 'intro', l, extra)); if (w) w.location.href = u; else location.href = u; }
+  else location.href = 'tel:+' + normPhone(num);
+}
+function bindReach(root = document){
+  root.querySelectorAll('[data-call]').forEach(b => b.onclick = e => { e.preventDefault(); reach(b.dataset.call, 'tel'); });
+  root.querySelectorAll('[data-wa]').forEach(b => b.onclick = e => { e.preventDefault(); reach(b.dataset.wa, 'wa', b.dataset.kind, b.dataset.extra); });
 }
 
 /* ---------- router ---------- */
 async function route(){
   const parts = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
-  if (CFG_BAD) return $('#app').innerHTML = '<div class="center"><div class="card"><h2>Setup needed</h2><p>Paste your Supabase URL and publishable key at the top of index.html.</p></div></div>';
   if (parts[0] === 'form') return renderPublicForm(parts[1] || '');
   if (parts[0] === 'plan') return renderPlan(parts[1] || '');
-  if (parts[0] === 'join') return renderJoin(parts[1] || '');
+  if (parts[0] === 'join') return renderJoin(parts[1] || '', 'staff');
+  if (parts[0] === 'partner') return renderJoin(parts[1] || '', 'broker');
   const { data } = await sb.auth.getSession();
   if (!data.session) return renderAuth();
   S.user = data.session.user;
   const { data: p } = await sb.from('profiles').select('*').eq('id', S.user.id).maybeSingle();
   if (!p) return renderNoWorkspace();
   if (!p.active){ await sb.auth.signOut(); return renderAuth('Your account is disabled. Please contact the owner.'); }
-  S.profile = p;
+  S.p = p;
   const { data: a } = await sb.from('agencies').select('*').eq('id', p.agency_id).single();
-  S.agency = a;
-  await loadTeam();
-  const owner = p.role === 'owner';
-  const pages = {
-    today: renderToday, leads: renderLeads, lead: () => renderLead(parts[1]), properties: renderProperties, payments: renderPayments,
-    more: renderMore, team: () => owner ? renderTeam() : renderToday(), reports: () => owner ? renderReports() : renderToday(),
-    settings: () => owner ? renderSettings() : renderToday()
+  S.ag = a; await loadTeam();
+  const r = p.role, pg = parts[0] || homeFor(r);
+  const allow = {
+    today: ['owner','manager','agent'], leads: ['owner','manager','agent','broker'], lead: ['owner','manager','agent','broker'],
+    units: ['owner','manager','agent','accounts','broker'], payments: ['owner','manager','agent','accounts'],
+    earn: ['owner','manager','agent','accounts','broker'], more: ['owner','manager','agent','accounts','broker'],
+    team: ['owner','manager'], reports: ['owner','manager'], settings: ['owner']
   };
-  (pages[parts[0]] || pages.today)();
+  if (!allow[pg] || !allow[pg].includes(r)) return go(homeFor(r));
+  ({ today: renderToday, leads: renderLeads, lead: () => renderLead(parts[1]), units: renderUnits, payments: renderPayments,
+     earn: renderEarn, more: renderMore, team: renderTeam, reports: renderReports, settings: renderSettings })[pg]();
 }
 window.addEventListener('hashchange', route);
 
+function navFor(){
+  const r = S.p.role;
+  if (r === 'broker') return { main: [['leads','My leads','leads'],['units','Units','props'],['earn','Earnings','pay']], extra: [] };
+  if (r === 'accounts') return { main: [['payments','Payments','pay'],['units','Units','props']], extra: [['earn','Commission','reports']] };
+  const main = [['today','Today','today'],['leads','Leads','leads'],['units','Units','props'],['payments','Payments','pay']];
+  const extra = [['earn','Earnings','pay']];
+  if (isMgr()) extra.push(['reports','Reports','reports'],['team','Team','team']);
+  if (r === 'owner') extra.push(['settings','Settings','settings']);
+  return { main, extra };
+}
 function shell(active){
-  const owner = S.profile.role === 'owner';
-  const main = [['today','Today','today'],['leads','Leads','leads'],['properties','Properties','props'],['payments','Payments','pay']];
-  const extra = owner ? [['reports','Reports','reports'],['team','Team','team'],['settings','Settings','settings']] : [];
-  const moreOn = ['more','team','reports','settings'].includes(active);
+  const { main, extra } = navFor(), roleLbl = S.p.role[0].toUpperCase() + S.p.role.slice(1);
+  const moreOn = extra.some(e => e[0] === active) || active === 'more';
+  const tabs = extra.length ? [...main, ['more','More','more']] : main;
   $('#app').innerHTML = `<div class="layout">
     <aside class="side">
-      <div class="logo"><span class="mark">${esc(S.agency.name.slice(0,1).toUpperCase())}</span><span>${esc(S.agency.name)}</span></div>
+      <div class="logo"><span class="mark">${esc(S.ag.name[0].toUpperCase())}</span><span>${esc(S.ag.name)}</span></div>
       <nav>${[...main, ...extra].map(([k,t,i]) => `<a href="#/${k}" class="${active === k ? 'on' : ''}">${icon(i)}<span>${t}</span></a>`).join('')}</nav>
-      <div class="me"><b>${esc(S.profile.full_name)}</b><span>${owner ? 'Owner' : 'Agent'}</span><button class="ghost sm" id="signout">Sign out</button></div>
+      <div class="me"><b>${esc(S.p.full_name)}</b><span>${roleLbl}</span><button class="ghost sm" id="signout">Sign out</button></div>
     </aside>
     <div class="content">
-      <header class="top"><span class="mark" style="width:30px;height:30px">${esc(S.agency.name.slice(0,1).toUpperCase())}</span>${esc(S.agency.name)}</header>
+      <header class="top"><span class="mark" style="width:30px;height:30px">${esc(S.ag.name[0].toUpperCase())}</span>${esc(S.ag.name)}</header>
       <main id="main"><div class="muted pad">Loading...</div></main>
     </div>
-    <nav class="tabs">${[...main, ['more','More','more']].map(([k,t,i]) => `<a href="#/${k}" class="${(active === k || (k === 'more' && moreOn)) ? 'on' : ''}">${icon(i)}<span>${t}</span></a>`).join('')}</nav>
-    <button class="fab" id="fab" aria-label="New lead">${icon('plus')}</button></div>`;
+    <nav class="tabs">${tabs.map(([k,t,i]) => `<a href="#/${k}" class="${(active === k || (k === 'more' && moreOn)) ? 'on' : ''}">${icon(i)}<span>${t}</span></a>`).join('')}</nav>
+    ${S.p.role !== 'accounts' ? `<button class="fab" id="fab" aria-label="New lead">${icon('plus')}</button>` : ''}</div>`;
   $('#signout').onclick = () => sb.auth.signOut().then(() => { location.hash = ''; route(); });
-  $('#fab').onclick = () => leadForm(null);
+  if ($('#fab')) $('#fab').onclick = () => leadForm();
 }
 
 /* ---------- auth ---------- */
 function authHero(){
-  return `<div class="l"><div class="logo"><span class="mark">M</span><span>Maskan CRM</span></div>
-    <h1>Har lead. Har follow-up. Har installment.</h1>
-    <p style="color:#cfe5de;font-size:17px">Property dealers ke liye bana CRM. Koi lead miss nahi hogi, koi payment bhooli nahi jayegi.</p>
-    <ul><li>Naya lead aate hi agent ko mile, aur kitni der se wait kar raha hai wo dikhe</li>
-      <li>Ek phone number, ek lead. Duplicate aur lead chori khatam</li>
-      <li>Site visit ke baad khud follow-up, buyer ke liye matching properties</li>
-      <li>Installments, WhatsApp reminders, aur client ke liye payment link</li></ul></div>`;
+  return `<div class="l"><div class="logo"><span class="mark">E</span><span>Estate OS</span></div>
+    <h1>Har lead surakshit. Har unit ek hi bar bike.</h1>
+    <p style="color:#cfe5de;font-size:17px">Builders aur brokers ke liye. Lead chori, double booking aur payment confusion ka hal.</p>
+    <ul><li>Lead ka number agent ko kabhi screen par nahi dikhta</li>
+      <li>Broker lead dalte hi timestamp ke saath lock ho jati hai</li>
+      <li>Ek unit ek hi client ko hold ya book ho sakta hai</li>
+      <li>Receipt bante hi client ka hisaab khud theek ho jata hai</li></ul></div>`;
 }
-function renderAuth(msg = '', mode = 'in'){
+function renderAuth(msgText = '', mode = 'in'){
   $('#app').innerHTML = `<div class="hero">${authHero()}<div class="r"><div class="authbox">
-    <div class="tabs2"><button class="${mode === 'in' ? 'on' : ''}" id="t_in">Sign in</button><button class="${mode === 'up' ? 'on' : ''}" id="t_up">Create my agency</button></div>
-    ${msg ? `<p class="red">${esc(msg)}</p>` : ''}
-    ${mode === 'up' ? `<label>Your name</label><input id="a_name" autocomplete="name"><label>Agency name</label><input id="a_agency" placeholder="e.g. Awan Estate">` : ''}
+    <div class="tabs2"><button class="${mode === 'in' ? 'on' : ''}" id="t_in">Sign in</button><button class="${mode === 'up' ? 'on' : ''}" id="t_up">Create my company</button></div>
+    ${msgText ? `<p class="red">${esc(msgText)}</p>` : ''}
+    ${mode === 'up' ? `<label>Your name</label><input id="a_name" autocomplete="name"><label>Company name</label><input id="a_agency" placeholder="e.g. Awan Developers">` : ''}
     <label>Email</label><input id="a_em" type="email" autocomplete="email">
     <label>Password</label><input id="a_pw" type="password" autocomplete="${mode === 'up' ? 'new-password' : 'current-password'}" placeholder="6+ characters">
-    <button id="a_go" style="width:100%;justify-content:center">${mode === 'up' ? 'Create my agency' : 'Sign in'}</button>
-    <p class="small muted">${mode === 'up' ? 'You become the owner. Agents join later with your invite link.' : 'Agent? Open the invite link your owner sent you.'}</p></div></div></div>`;
+    <button id="a_go" class="big" style="width:100%;justify-content:center">${mode === 'up' ? 'Create my company' : 'Sign in'}</button>
+    <p class="small muted">${mode === 'up' ? 'You become the owner. Add your team and brokers later with invite links.' : 'Agent or broker? Open the invite link your owner sent you.'}</p></div></div></div>`;
   $('#t_in').onclick = () => renderAuth('', 'in'); $('#t_up').onclick = () => renderAuth('', 'up');
   $('#a_go').onclick = async () => {
     const email = val('a_em').trim(), password = val('a_pw');
     if (!email || password.length < 6) return toast('Email and a password (6+ characters) are needed');
     if (mode === 'up'){
       const nm = val('a_name').trim(), ag = val('a_agency').trim();
-      if (!nm || !ag) return toast('Your name and agency name are needed');
+      if (!nm || !ag) return toast('Your name and company name are needed');
       const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name: nm, agency_name: ag } } });
       if (error) return toast(error.message);
       if (!data.session) return toast('Check your email to confirm, then sign in.');
@@ -301,428 +315,416 @@ function renderAuth(msg = '', mode = 'in'){
       const { error } = await sb.auth.signInWithPassword({ email, password });
       if (error) return toast(error.message);
     }
-    go('today');
+    location.hash = ''; route();
   };
 }
-async function renderJoin(code){
+async function renderJoin(code, kind){
   const { data: name } = await sb.rpc('check_invite', { p_code: code });
-  if (!name){ $('#app').innerHTML = `<div class="center"><div class="card"><h2>Invite link not valid</h2><p class="muted">Ask your owner for a new invite link.</p></div></div>`; return; }
+  if (!name){ $('#app').innerHTML = `<div class="center"><div class="card"><h2>Invite link not valid</h2><p class="muted">Ask the owner for a new link.</p></div></div>`; return; }
   $('#app').innerHTML = `<div class="hero">${authHero()}<div class="r"><div class="authbox">
-    <h2>Join ${esc(name)}</h2><p class="muted">Create your agent account.</p>
+    <h2>Join ${esc(name)}</h2><p class="muted">${kind === 'broker' ? 'Create your channel partner (broker) account.' : 'Create your agent account.'}</p>
     <label>Your name</label><input id="j_name" autocomplete="name">
     <label>Email</label><input id="j_em" type="email" autocomplete="email">
     <label>Password</label><input id="j_pw" type="password" autocomplete="new-password" placeholder="6+ characters">
-    <button id="j_go" style="width:100%;justify-content:center">Join team</button>
-    <p class="small muted">Only you know your password. Your owner cannot see it.</p></div></div></div>`;
+    <button id="j_go" class="big" style="width:100%;justify-content:center">Join</button>
+    <p class="small muted">Only you know your password. The owner cannot see it.</p></div></div></div>`;
   $('#j_go').onclick = async () => {
     const nm = val('j_name').trim(), email = val('j_em').trim(), password = val('j_pw');
     if (!nm || !email || password.length < 6) return toast('Name, email and a password (6+ characters) are needed');
-    const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name: nm, invite_code: code } } });
+    const meta = { full_name: nm }; meta[kind === 'broker' ? 'broker_code' : 'invite_code'] = code;
+    const { data, error } = await sb.auth.signUp({ email, password, options: { data: meta } });
     if (error) return toast(error.message);
     if (!data.session) return toast('Check your email to confirm, then sign in.');
-    go('today');
+    location.hash = ''; route();
   };
 }
 function renderNoWorkspace(){
   $('#app').innerHTML = `<div class="center"><div class="card"><h2>No workspace yet</h2>
-    <p class="muted">Your login is fine, but it is not linked to an agency. Ask your owner for an invite link, or create a new agency from the sign-up page.</p>
+    <p class="muted">Your login works but it is not linked to a company. Use the invite link your owner sent, or create a new company from the sign-up page.</p>
     <button id="x">Sign out</button></div></div>`;
   $('#x').onclick = () => sb.auth.signOut().then(() => { location.hash = ''; route(); });
 }
 
 /* ---------- today ---------- */
 const personRow = (l, tag) => `<div class="card row" style="padding:12px 14px">
-  <a href="#/lead/${l.id}" class="row l" style="text-decoration:none;gap:12px"><span class="avatar">${esc(first(l.name).slice(0,1).toUpperCase())}</span>
-    <span><b>${esc(l.name)}</b> <span class="badge t-${l.priority}">${l.priority}</span><br>
-    <span class="small muted">${esc(l.looking_for || '')} ${l.area ? '- ' + esc(l.area) : ''} ${tag ? '- ' + tag : ''}</span></span></a>
-  <span class="row l"><a class="btn ghost sm" href="${telLink(l.phone)}" data-call="${l.id}">${icon('phone')}Call</a>
-    <a class="btn wa sm" target="_blank" href="${wa('intro', l)}" data-wa="${l.id}">${icon('wa')}WhatsApp</a></span></div>`;
-
-function bindContact(L){
-  const map = Object.fromEntries(L.map(l => [l.id, l]));
-  document.querySelectorAll('[data-call]').forEach(a => a.addEventListener('click', () => { const l = map[a.dataset.call]; if (l){ touch(l); logAct(l.id, 'call', 'Call started'); } }));
-  document.querySelectorAll('[data-wa]').forEach(a => a.addEventListener('click', () => { const l = map[a.dataset.wa]; if (l){ touch(l); logAct(l.id, 'whatsapp', 'WhatsApp opened'); } }));
-}
+  <a href="#/lead/${l.id}" class="row l" style="text-decoration:none;gap:12px"><span class="avatar">${esc((first(l.name)[0] || '?').toUpperCase())}</span>
+    <span><b>${esc(l.name)}</b> <span class="badge t-${l.temperature}">${l.temperature}</span><br>
+    <span class="small muted">${stageLabel(l.stage)} - ${tag}</span></span></a>
+  <span class="row l"><button class="ghost sm" data-call="${l.id}">${icon('phone')}Call</button>
+    <button class="wa sm" data-wa="${l.id}" data-kind="intro">${icon('wa')}WhatsApp</button></span></div>`;
 
 async function renderToday(){
   shell('today');
-  const owner = S.profile.role === 'owner', t = today();
-  const [ld, ins, bks] = await Promise.all([
+  const t = today();
+  const [ld, vs, st] = await Promise.all([
     sb.from('leads').select('*').not('stage','in','(booked,lost)'),
-    sb.from('installments').select('*').eq('paid', false).lte('due_date', addDays(7)).order('due_date'),
-    sb.from('bookings').select('id,lead_id')
+    sb.from('site_visits').select('*').eq('status','planned').gte('scheduled_at', t + 'T00:00:00').lte('scheduled_at', t + 'T23:59:59'),
+    sb.from('installment_status').select('*').gt('balance', 0).lte('due_date', addDays(7))
   ]);
-  const L = ld.data || [], I = ins.data || [];
+  const L = ld.data || []; LM = Object.fromEntries(L.map(l => [l.id, l]));
   const untouched = L.filter(l => !l.first_contact_at && l.agent_id).sort((a,b) => new Date(a.created_at) - new Date(b.created_at));
   const unassigned = L.filter(l => !l.agent_id);
   const due = L.filter(l => l.next_follow_up && l.next_follow_up <= t).sort((a,b) => a.next_follow_up.localeCompare(b.next_follow_up));
-  const noPlan = L.filter(l => !l.next_follow_up && l.agent_id && l.first_contact_at);
-  const visits = L.filter(l => l.site_visit_at && l.site_visit_at.slice(0,10) === t);
-  const overdue = I.filter(i => i.due_date < t), soon = I.filter(i => i.due_date >= t);
-  let feed = '';
-  if (owner){
-    const { data: acts } = await sb.from('activities').select('*').order('created_at', { ascending: false }).limit(10);
-    const { data: nm } = await sb.from('leads').select('id,name');
-    const names = Object.fromEntries((nm || []).map(x => [x.id, x.name]));
-    feed = `<h2>Team activity</h2><div class="card">${(acts || []).map(a => `<div class="row small" style="padding:7px 0;border-bottom:1px solid var(--line)">
-      <span><b>${esc(agentName(a.agent_id))}</b> - ${esc(a.kind)} - <a href="#/lead/${a.lead_id}">${esc(names[a.lead_id] || 'lead')}</a><br><span class="muted">${esc(a.note || '')}</span></span><span class="muted">${ago(a.created_at)} ago</span></div>`).join('') || '<div class="empty">No activity yet.</div>'}</div>`;
-  }
-  $('#main').innerHTML = `<div class="row"><div><h1>Good ${new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 18 ? 'afternoon' : 'evening'}, ${esc(first(S.profile.full_name))}</h1>
+  const visits = vs.data || [], overdue = (st.data || []).filter(i => i.due_date < t);
+  const hr = new Date().getHours();
+  $('#main').innerHTML = `<div class="row"><div><h1>Good ${hr < 12 ? 'morning' : hr < 18 ? 'afternoon' : 'evening'}, ${esc(first(S.p.full_name))}</h1>
       <p class="sub">${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</p></div>
       <button id="nl">${icon('plus')}New lead</button></div>
     <div class="grid">
       <div class="kpi ${due.length ? 'alert' : ''}"><span>Follow-ups due</span><b>${due.length}</b></div>
       <div class="kpi ${untouched.length ? 'alert' : ''}"><span>Not contacted yet</span><b>${untouched.length}</b></div>
       <div class="kpi"><span>Site visits today</span><b>${visits.length}</b></div>
-      <div class="kpi ${overdue.length ? 'alert' : ''}"><span>Overdue payments</span><b>${overdue.length}</b><small>${money(sumAmt(overdue))}</small></div>
-    </div>
-    ${owner && unassigned.length ? `<h2>New leads waiting for an agent (${unassigned.length})</h2>${unassigned.map(l => `<div class="card row" style="padding:12px 14px">
-      <span><b>${esc(l.name)}</b> <span class="badge t-${l.priority}">${l.priority}</span><br><span class="small muted">${esc(l.source)} - waiting ${ago(l.created_at)}</span></span>
-      <span class="row l"><select data-as="${l.id}" style="width:auto;margin:0"><option value="">Assign to...</option>${S.team.filter(t => t.active).map(t => `<option value="${t.id}">${esc(t.full_name)}</option>`).join('')}</select></span></div>`).join('')}` : ''}
-    ${untouched.length ? `<h2>Call these first - nobody has contacted them</h2>${untouched.slice(0, 8).map(l => personRow(l, 'waiting ' + ago(l.created_at))).join('')}` : ''}
+      <div class="kpi ${overdue.length ? 'alert' : ''}"><span>Overdue payments</span><b>${overdue.length}</b><small>${money(sum(overdue, 'balance'))}</small></div></div>
+    ${isMgr() && unassigned.length ? `<h2>Waiting for an agent (${unassigned.length})</h2>${unassigned.map(l => `<div class="card row" style="padding:12px 14px">
+      <span><b>${esc(l.name)}</b> <span class="badge t-${l.temperature}">${l.temperature}</span><br><span class="small muted">${esc(l.source)} - waiting ${ago(l.created_at)}</span></span>
+      <select data-as="${l.id}" style="width:auto;margin:0"><option value="">Assign to...</option>${S.team.filter(x => x.active && ['agent','manager','owner'].includes(x.role)).map(x => `<option value="${x.id}">${esc(x.full_name)}</option>`).join('')}</select></div>`).join('')}` : ''}
+    ${untouched.length ? `<h2>Call these first</h2>${untouched.slice(0, 8).map(l => personRow(l, 'waiting ' + ago(l.created_at))).join('')}` : ''}
     <h2>Follow-up list</h2>
-    ${due.map(l => personRow(l, l.next_follow_up < t ? 'overdue ' + daysLate(l.next_follow_up) + 'd' : 'today')).join('') || '<div class="card empty">No follow-ups due. Nice work.</div>'}
-    ${visits.length ? `<h2>Site visits today</h2>${visits.map(l => personRow(l, new Date(l.site_visit_at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }))).join('')}` : ''}
-    ${noPlan.length ? `<h2>No next step planned (${noPlan.length})</h2><div class="card small muted">These leads have no follow-up date, so they can go cold. Open each and set one.</div>${noPlan.slice(0, 5).map(l => personRow(l, 'no follow-up')).join('')}` : ''}
-    ${feed}`;
-  $('#nl').onclick = () => leadForm(null);
+    ${due.map(l => personRow(l, l.next_follow_up < t ? 'overdue ' + daysLate(l.next_follow_up) + 'd' : 'today')).join('') || '<div class="card empty">No follow-ups due. Nice work.</div>'}`;
+  $('#nl').onclick = () => leadForm();
   document.querySelectorAll('[data-as]').forEach(s => s.onchange = async () => {
-    if (!s.value) return; if (await upd(s.dataset.as, { agent_id: s.value })){ await logAct(s.dataset.as, 'assign', 'Assigned to ' + agentName(s.value)); toast('Assigned'); route(); } });
-  bindContact(L);
+    if (!s.value) return;
+    if (await upd(s.dataset.as, { agent_id: s.value })){ await logAct(s.dataset.as, 'assign', 'Assigned to ' + nameOf(s.value)); toast('Assigned'); route(); } });
+  bindReach();
 }
 
 /* ---------- leads ---------- */
-let LF = { stage: 'all', agent: '', view: 'list' };
+let LF = { stage: 'all', agent: '' };
 const leadCard = l => {
   const late = l.next_follow_up && l.next_follow_up < today() && !['booked','lost'].includes(l.stage);
-  const search = (l.name + ' ' + l.phone + ' ' + (l.area || '')).toLowerCase();
-  return `<a class="card lead ${late ? 'due' : ''}" href="#/lead/${l.id}" data-s="${esc(search)}">
+  return `<a class="card lead ${late ? 'due' : ''}" href="#/lead/${l.id}" data-s="${esc((l.name + ' ' + (l.phone_last4 || '')).toLowerCase())}">
     <div class="row"><b>${esc(l.name)}</b><span class="badge s-${l.stage}">${stageLabel(l.stage)}</span></div>
-    <div class="small muted" style="margin:4px 0">${esc(l.looking_for || '')} ${l.area ? '- ' + esc(l.area) : ''} ${l.budget ? '- ' + money(l.budget) : ''}</div>
-    <div class="row small"><span><span class="badge t-${l.priority}">${l.priority}</span> <span class="muted">${esc(agentName(l.agent_id))}</span></span>
+    <div class="small muted" style="margin:4px 0">•• ${esc(l.phone_last4 || '')} - ${esc(l.source)}</div>
+    <div class="row small"><span><span class="badge t-${l.temperature}">${l.temperature}</span> <span class="muted">${esc(l.partner_id && S.p.role !== 'broker' ? 'via ' + nameOf(l.partner_id) : nameOf(l.agent_id))}</span></span>
       <span class="${late ? 'red' : 'muted'}">${l.next_follow_up ? (late ? 'Overdue ' : '') + l.next_follow_up : ''}</span></div></a>`;
 };
 async function renderLeads(){
   shell('leads');
-  const owner = S.profile.role === 'owner';
+  const broker = S.p.role === 'broker';
   const { data } = await sb.from('leads').select('*').order('updated_at', { ascending: false });
   const all = data || [];
   const L = all.filter(l => (LF.stage === 'all' || l.stage === LF.stage) && (!LF.agent || (LF.agent === 'none' ? !l.agent_id : l.agent_id === LF.agent)));
-  const stagesBoard = STAGES.filter(s => s[0] !== 'lost');
-  $('#main').innerHTML = `<div class="row"><div><h1>Leads</h1><p class="sub">${all.length} total</p></div>
-      <div class="row l"><button class="ghost" id="vw">${LF.view === 'list' ? 'Board view' : 'List view'}</button><button class="ghost" id="ex">Export</button><button id="nl">${icon('plus')}New lead</button></div></div>
-    <input id="q" placeholder="Search name, phone or area">
+  $('#main').innerHTML = `<div class="row"><div><h1>${broker ? 'My registered leads' : 'Leads'}</h1><p class="sub">${all.length} total${broker ? ' - protected by timestamp' : ''}</p></div>
+      <div class="row l">${isMgr() ? '<button class="ghost" id="ex">Export</button>' : ''}<button id="nl">${icon('plus')}${broker ? 'Register lead' : 'New lead'}</button></div></div>
+    ${broker ? `<div class="card"><h3>Check a number first</h3><div class="row l"><input id="cc" type="tel" placeholder="0300 1234567" style="max-width:240px;margin:0"><button class="ghost" id="ccg">Check</button></div><p id="ccr" class="small muted" style="margin:8px 0 0"></p></div>` : ''}
+    <input id="q" placeholder="Search name or last 4 digits">
     <div class="chips">${[['all','All'], ...STAGES].map(([k,t]) => `<button class="chip ${LF.stage === k ? 'on' : ''}" data-s="${k}">${t}</button>`).join('')}</div>
-    ${owner ? `<select id="fa" style="max-width:260px"><option value="">All agents</option><option value="none" ${LF.agent === 'none' ? 'selected' : ''}>Unassigned</option>${S.team.map(t => `<option value="${t.id}" ${LF.agent === t.id ? 'selected' : ''}>${esc(t.full_name)}</option>`).join('')}</select>` : ''}
-    ${LF.view === 'board'
-      ? `<div class="board">${stagesBoard.map(([k,t]) => { const c = L.filter(l => l.stage === k); return `<div class="col"><h4><span>${t}</span><span class="muted">${c.length}</span></h4>${c.map(leadCard).join('')}</div>`; }).join('')}</div>`
-      : `<div class="cols">${L.map(leadCard).join('') || '<div class="card empty">No leads here yet.</div>'}</div>`}`;
+    ${isMgr() ? `<select id="fa" style="max-width:260px"><option value="">All agents</option><option value="none" ${LF.agent === 'none' ? 'selected' : ''}>Unassigned</option>${S.team.map(t => `<option value="${t.id}" ${LF.agent === t.id ? 'selected' : ''}>${esc(t.full_name)}</option>`).join('')}</select>` : ''}
+    <div class="cols">${L.map(leadCard).join('') || '<div class="card empty">No leads here yet.</div>'}</div>`;
   document.querySelectorAll('.chip').forEach(b => b.onclick = () => { LF.stage = b.dataset.s; renderLeads(); });
-  if (owner) $('#fa').onchange = e => { LF.agent = e.target.value; renderLeads(); };
-  $('#vw').onclick = () => { LF.view = LF.view === 'list' ? 'board' : 'list'; renderLeads(); };
-  $('#nl').onclick = () => leadForm(null);
+  if ($('#fa')) $('#fa').onchange = e => { LF.agent = e.target.value; renderLeads(); };
+  $('#nl').onclick = () => leadForm();
   $('#q').oninput = e => { const q = e.target.value.trim().toLowerCase(); document.querySelectorAll('a.lead').forEach(a => a.style.display = a.dataset.s.includes(q) ? '' : 'none'); };
-  $('#ex').onclick = () => download('leads.csv', csvText([['name','phone','stage','priority','budget','looking_for','area','source','agent','next_follow_up','notes'],
-    ...all.map(l => [l.name, showPhone(l.phone), stageLabel(l.stage), l.priority, l.budget, l.looking_for, l.area, l.source, agentName(l.agent_id), l.next_follow_up, l.notes])]));
+  if ($('#ex')) $('#ex').onclick = () => download('leads.csv', csvText([['name','last4','stage','temperature','source','agent','partner','follow_up','registered'],
+    ...all.map(l => [l.name, l.phone_last4, stageLabel(l.stage), l.temperature, l.source, nameOf(l.agent_id), nameOf(l.partner_id), l.next_follow_up, l.registered_at])]));
+  if ($('#ccg')) $('#ccg').onclick = async () => {
+    const { data: r, error } = await sb.rpc('check_conflict', { p_phone: val('cc') });
+    $('#ccr').innerHTML = error ? esc(error.message) : r.taken ? `<span class="red"><b>Already registered</b> on ${fdt(r.since)}. Protected until ${fdt(r.locked_until)}.</span>` : '<span class="ok"><b>Free.</b> You can register this lead.</span>'; };
 }
 
-async function leadForm(lead){
-  await loadTeam();
-  const v = lead || {}, owner = S.profile.role === 'owner';
-  const agentOpts = owner
-    ? `<option value="">Unassigned</option>` + S.team.filter(t => t.active).map(t => `<option value="${t.id}" ${(lead ? v.agent_id : S.user.id) === t.id ? 'selected' : ''}>${esc(t.full_name)}</option>`).join('')
-    : `<option value="${S.user.id}">${esc(S.profile.full_name)}</option>`;
-  const m = modal(`<h3>${lead ? 'Edit lead' : 'New lead'}</h3>
-    <label>Name</label><input id="f_name" value="${esc(v.name)}">
-    <label>Phone (WhatsApp)</label><input id="f_phone" type="tel" value="${esc(showPhone(v.phone))}" placeholder="0300 1234567">
+function leadForm(){
+  const broker = S.p.role === 'broker';
+  const m = modal(`<h3>${broker ? 'Register lead' : 'New lead'}</h3>
+    <label>Name</label><input id="f_name">
+    <label>Phone (WhatsApp)</label><input id="f_phone" type="tel" placeholder="0300 1234567">
     <div class="g2">
-      <div><label>Budget (PKR)</label><input id="f_budget" type="number" value="${v.budget || ''}"></div>
-      <div><label>Looking for</label><select id="f_look">${opts(PTYPES, v.looking_for)}</select></div>
-      <div><label>Area / society</label><input id="f_area" value="${esc(v.area)}"></div>
-      <div><label>Source</label><select id="f_src">${opts(SOURCES, v.source || 'Walk-in')}</select></div>
-      <div><label>Temperature</label><select id="f_pri">${TEMPS.map(([k,t]) => `<option value="${k}" ${(v.priority || 'warm') === k ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
-      <div><label>Agent</label><select id="f_agent">${agentOpts}</select></div>
+      <div><label>Budget (PKR)</label><input id="f_budget" type="number"></div>
+      <div><label>Looking for</label><select id="f_kind">${opts(KINDS)}</select></div>
+      <div><label>Area / project</label><input id="f_area"></div>
+      <div><label>Source</label><select id="f_src">${opts(broker ? ['Broker'] : SOURCES, broker ? 'Broker' : 'Walk-in')}</select></div>
+      <div><label>Temperature</label><select id="f_pri">${TEMPS.map(([k,t]) => `<option value="${k}" ${k === 'warm' ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+      ${isMgr() ? `<div><label>Agent</label><select id="f_agent"><option value="">Unassigned</option>${S.team.filter(t => t.active && ['agent','manager','owner'].includes(t.role)).map(t => `<option value="${t.id}">${esc(t.full_name)}</option>`).join('')}</select></div>` : ''}
     </div>
-    <label>Next follow-up</label><input id="f_fu" type="date" value="${v.next_follow_up || (lead ? '' : addDays(1))}">
-    <label>Notes</label><textarea id="f_notes" rows="3">${esc(v.notes)}</textarea>
-    <div class="row"><button id="f_save">Save</button><button class="ghost" id="f_cancel">Cancel</button></div>`);
+    <label>Notes</label><textarea id="f_notes" rows="2"></textarea>
+    <div class="row"><button id="f_save" class="big">Save</button><button class="ghost" id="f_cancel">Cancel</button></div>`);
   $('#f_cancel').onclick = () => m.close();
   $('#f_save').onclick = async () => {
-    const name = val('f_name').trim(), phone = normPhone(val('f_phone'));
-    if (!name || phone.length < 10) return toast('Name and a valid phone are needed');
-    const { data: dup } = await sb.rpc('check_phone', { p_phone: phone, p_exclude: lead ? lead.id : null });
-    if (dup) return toast(`Already saved: ${dup.name} is with ${dup.agent} (${stageLabel(dup.stage)})`);
-    const row = { name, phone, budget: Number(val('f_budget')) || null, looking_for: val('f_look'), area: val('f_area').trim(), source: val('f_src'),
-      priority: val('f_pri'), agent_id: val('f_agent') || null, next_follow_up: val('f_fu') || null, notes: val('f_notes') };
-    const r = lead ? await sb.from('leads').update(row).eq('id', lead.id)
-                   : await sb.from('leads').insert({ ...row, agency_id: S.profile.agency_id, stage: 'new' });
-    if (r.error) return toast(r.error.message.includes('leads_agency_phone_uq') ? 'This phone number already exists' : r.error.message);
-    m.close(); toast('Saved'); route();
+    const name = val('f_name').trim(), phone = val('f_phone');
+    if (!name || normPhone(phone).length < 10) return toast('Name and a valid phone are needed');
+    const { data: r, error } = await sb.rpc('create_lead', { p_name: name, p_phone: phone, p_source: val('f_src'), p_temp: val('f_pri'),
+      p_agent: $('#f_agent') ? (val('f_agent') || null) : null, p_notes: val('f_notes') || null,
+      p_budget: Number(val('f_budget')) || null, p_kind: val('f_kind'), p_area: val('f_area').trim() || null });
+    if (error) return toast(error.message);
+    if (!r.ok){
+      if (r.error === 'duplicate') return toast(`Already registered (${r.holder}) on ${fdt(r.since)}. Protected until ${fdt(r.locked_until)}.`);
+      return toast('Please check name and phone');
+    }
+    m.close(); toast('Saved. Lead is locked to you.'); go('lead/' + r.lead_id);
   };
 }
 
 /* ---------- lead detail ---------- */
-function matchProps(l, P){
-  return P.filter(p => p.status === 'Available').map(p => {
-    let s = 0;
-    if (l.looking_for && p.type === l.looking_for) s += 3;
-    if (l.budget && p.price){ if (p.price <= l.budget) s += 3; else if (p.price <= l.budget * 1.1) s += 1; else s -= 3; }
-    const a = (l.area || '').toLowerCase();
-    if (a && ((p.project || '') + ' ' + (p.block || '') + ' ' + (p.city || '')).toLowerCase().includes(a)) s += 3;
-    return { p, s };
-  }).filter(x => x.s >= 3).sort((a,b) => b.s - a.s).slice(0, 4).map(x => x.p);
-}
 async function renderLead(id){
   shell('leads');
-  const [{ data: l }, { data: props }, { data: acts }, { data: bks }] = await Promise.all([
+  const broker = S.p.role === 'broker';
+  const [L, R, A, V, U, B, PJ, H] = await Promise.all([
     sb.from('leads').select('*').eq('id', id).maybeSingle(),
-    sb.from('properties').select('*').order('title'),
-    sb.from('activities').select('*').eq('lead_id', id).order('created_at', { ascending: false }),
-    sb.from('bookings').select('*').eq('lead_id', id)
+    sb.from('lead_requirements').select('*').eq('lead_id', id).order('created_at'),
+    sb.from('activities').select('*').eq('lead_id', id).order('created_at', { ascending: false }).limit(60),
+    sb.from('site_visits').select('*').eq('lead_id', id).order('scheduled_at', { ascending: false }),
+    sb.from('units').select('id,code,block,kind,size_label,price,status,project_id,projects(name)').order('code'),
+    sb.from('bookings').select('*').eq('lead_id', id).neq('status','cancelled'),
+    sb.from('projects').select('id,name').order('name'),
+    sb.from('unit_holds').select('*').eq('lead_id', id).eq('status','active')
   ]);
-  if (!l){ $('#main').innerHTML = '<div class="card empty">Lead not found, or it is not assigned to you.<br><br><a class="btn" href="#/leads">Back to leads</a></div>'; return; }
-  const P = props || [], prop = P.find(p => p.id === l.property_id), bk = (bks || [])[0];
-  const { data: insData } = bk ? await sb.from('installments').select('*').eq('booking_id', bk.id).order('due_date') : { data: [] };
-  const ins = insData || [], sugg = matchProps(l, P).filter(p => p.id !== l.property_id);
+  const l = L.data;
+  if (!l){ $('#main').innerHTML = '<div class="card empty">Lead not found, or it is not yours.<br><br><a class="btn" href="#/leads">Back</a></div>'; return; }
+  LM = { [l.id]: l };
+  const reqs = R.data || [], acts = A.data || [], visits = V.data || [], units = U.data || [], bk = (B.data || [])[0], projs = PJ.data || [], holds = H.data || [];
+  const heldIds = holds.map(h => h.unit_id);
+  const pickable = units.filter(u => u.status === 'available' || heldIds.includes(u.id));
+  const heldUnit = units.find(u => heldIds.includes(u.id));
+  let ins = [], steps = [];
+  if (bk){
+    const [i, s] = await Promise.all([
+      sb.from('installment_status').select('*').eq('booking_id', bk.id).order('due_date'),
+      sb.from('booking_steps').select('*').eq('booking_id', bk.id).order('due_date')]);
+    ins = i.data || []; steps = s.data || [];
+  }
+  const bunit = bk ? units.find(u => u.id === bk.unit_id) : null;
   const planLink = bk ? `${location.origin}${location.pathname}#/plan/${bk.share_token}` : '';
-  const paid = sumAmt(ins.filter(i => i.paid));
-  const visitTxt = l.site_visit_at ? new Date(l.site_visit_at).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+  const paid = sum(ins, 'paid_amount');
+  const lockTxt = l.lock_until ? (new Date(l.lock_until) > new Date() ? 'Protected until ' + fdt(l.lock_until) : 'Protection ended') : '';
 
   $('#main').innerHTML = `
-    <p class="small"><a href="#/leads" class="muted">&larr; All leads</a></p>
-    <div class="card"><div class="row"><div class="row l" style="gap:14px"><span class="avatar" style="width:54px;height:54px;font-size:20px">${esc(first(l.name).slice(0,1).toUpperCase())}</span>
-      <div><h1 style="font-size:22px">${esc(l.name)}</h1>
-        <span class="small muted">${esc(showPhone(l.phone))} - ${esc(agentName(l.agent_id))} - ${esc(l.source)}</span><br>
-        <span class="badge s-${l.stage}">${stageLabel(l.stage)}</span> <span class="badge t-${l.priority}">${l.priority}</span>
-        ${!l.first_contact_at ? `<span class="badge s-lost">Not contacted - waiting ${ago(l.created_at)}</span>` : ''}</div></div>
-      <div class="row l"><a class="btn ghost" id="call" href="${telLink(l.phone)}">${icon('phone')}Call</a>
-        <a class="btn wa" id="wa" target="_blank" href="${wa('intro', l)}">${icon('wa')}WhatsApp</a>
-        <button class="ghost" id="ed">Edit</button></div></div>
-      ${l.budget || l.looking_for || l.area ? `<p class="small" style="margin:12px 0 0">Wants <b>${esc(l.looking_for || 'property')}</b>${l.area ? ' in <b>' + esc(l.area) + '</b>' : ''}${l.budget ? ' - budget <b>' + money(l.budget) + '</b>' : ''}</p>` : ''}
-      ${l.notes ? `<p class="small muted" style="white-space:pre-wrap;margin:8px 0 0">${esc(l.notes)}</p>` : ''}
-      ${l.lost_reason ? `<p class="small red" style="margin:8px 0 0">Lost reason: ${esc(l.lost_reason)}</p>` : ''}</div>
+    <p class="small"><a href="#/leads" class="muted">&larr; Leads</a></p>
+    <div class="card"><div class="row"><div class="row l" style="gap:14px"><span class="avatar" style="width:54px;height:54px;font-size:20px">${esc((first(l.name)[0] || '?').toUpperCase())}</span>
+      <div><h1 style="font-size:21px">${esc(l.name)}</h1>
+        <span class="small muted">•• ${esc(l.phone_last4 || '')} - ${esc(nameOf(l.agent_id))} - ${esc(l.source)}${l.partner_id ? ' - via ' + esc(nameOf(l.partner_id)) : ''}</span><br>
+        <span class="badge s-${l.stage}">${stageLabel(l.stage)}</span> <span class="badge t-${l.temperature}">${l.temperature}</span>
+        ${!l.first_contact_at ? `<span class="badge s-lost">Not contacted - ${ago(l.created_at)}</span>` : ''}
+        ${lockTxt ? `<span class="small muted"> ${lockTxt}</span>` : ''}</div></div></div>
+      ${l.notes ? `<p class="small muted" style="white-space:pre-wrap;margin:10px 0 0">${esc(l.notes)}</p>` : ''}
+      ${l.lost_reason ? `<p class="small red" style="margin:8px 0 0">Lost: ${esc(l.lost_reason)}</p>` : ''}</div>
+
+    ${broker ? '' : `
+    <div class="act"><button class="big" data-call="${l.id}">${icon('phone')}Call</button><button class="wa big" data-wa="${l.id}" data-kind="intro">${icon('wa')}WhatsApp</button></div>
+    <div class="card"><h3>Call outcome (one tap)</h3>
+      <div class="chips"><button class="chip" data-oc="noanswer">No answer</button><button class="chip" data-oc="interested">Interested</button><button class="chip" data-oc="later">Call later</button><button class="chip" data-oc="no">Not interested</button></div>
+      <div class="row l"><input id="note" placeholder="Note (type or speak)" style="margin:0;flex:1;min-width:160px">
+        <button class="ghost sm" id="vu">${icon('mic')}Urdu</button><button class="ghost sm" id="ve">${icon('mic')}English</button><button class="sm" id="addnote">Add</button></div></div>
 
     <div class="g2">
-    <div class="card"><h3>Stage</h3>
-      <div class="chips">${STAGES.map(([k,t]) => `<button class="chip ${l.stage === k ? 'on' : ''}" data-st="${k}">${t}</button>`).join('')}</div>
-      <h3>Temperature</h3>
-      <div class="chips" style="margin:0">${TEMPS.map(([k,t]) => `<button class="chip ${l.priority === k ? 'on' : ''}" data-pr="${k}">${t}</button>`).join('')}</div></div>
-
+    <div class="card"><h3>Stage</h3><div class="chips">${STAGES.filter(s => s[0] !== 'booked').map(([k,t]) => `<button class="chip ${l.stage === k ? 'on' : ''}" data-st="${k}">${t}</button>`).join('')}</div>
+      <h3>Temperature</h3><div class="chips" style="margin:0">${TEMPS.map(([k,t]) => `<button class="chip ${l.temperature === k ? 'on' : ''}" data-pr="${k}">${t}</button>`).join('')}</div></div>
     <div class="card"><h3>Next follow-up ${l.next_follow_up ? `<span class="badge ${l.next_follow_up < today() ? 's-lost' : 's-new'}">${l.next_follow_up}</span>` : '<span class="badge s-lost">not set</span>'}</h3>
       <div class="chips"><button class="chip" data-fu="1">Tomorrow</button><button class="chip" data-fu="3">3 days</button><button class="chip" data-fu="7">Next week</button><button class="chip" data-fu="0">Clear</button></div>
-      <div class="row l"><input type="date" id="fudate" value="${l.next_follow_up || ''}" style="max-width:190px;margin:0"><button class="sm" id="fusave">Set</button></div></div>
-    </div>
+      <div class="row l"><input type="date" id="fudate" value="${l.next_follow_up || ''}" style="max-width:170px;margin:0"><button class="sm" id="fusave">Set</button></div></div></div>
 
-    <div class="card"><h3>Site visit ${visitTxt ? `<span class="badge s-visit">${visitTxt}</span>` : ''}</h3>
-      <div class="row l"><input type="datetime-local" id="sv" value="${l.site_visit_at ? l.site_visit_at.slice(0,16) : ''}" style="max-width:240px;margin:0"><button class="sm" id="svsave">Schedule</button>
-        ${l.site_visit_at ? `<a class="btn wa sm" target="_blank" href="${wa('visit', l, visitTxt)}">Remind client</a><button class="sm ghost" id="svdone">Visit done</button>` : ''}</div></div>
+    ${isMgr() ? `<div class="card"><h3>Assigned agent</h3><select id="reag" style="max-width:280px;margin:0"><option value="">Unassigned</option>${S.team.filter(t => t.active && ['agent','manager','owner'].includes(t.role)).map(t => `<option value="${t.id}" ${l.agent_id === t.id ? 'selected' : ''}>${esc(t.full_name)}</option>`).join('')}</select></div>` : ''}
 
-    <div class="card"><h3>Property</h3>
-      ${prop ? `<div class="row"><span><b>${esc(prop.title)}</b> <span class="badge p-${prop.status}">${prop.status}</span><br><span class="small muted">${esc(prop.project || '')} ${esc(prop.block || '')} - ${esc(prop.size || '')} - ${money(prop.price)}</span></span>
-        <a class="btn wa sm" target="_blank" href="${wa('property', l, prop)}">Send details</a></div>` : '<p class="muted small" style="margin-top:0">No property linked yet.</p>'}
-      ${sugg.length ? `<p class="small" style="margin:12px 0 6px"><b>Suggested for this buyer</b> (type, budget and area match)</p>${sugg.map(p => `<div class="row" style="padding:8px 0;border-top:1px solid var(--line)">
-        <span><b>${esc(p.title)}</b><br><span class="small muted">${esc(p.project || '')} ${esc(p.block || '')} - ${money(p.price)}</span></span>
-        <span class="row l"><a class="btn wa sm" target="_blank" href="${wa('property', l, p)}">Send</a><button class="sm ghost" data-link="${p.id}">Link</button></span></div>`).join('')}` : ''}</div>
+    <div class="card"><h3>What the buyer wants</h3>
+      ${reqs.map(r => `<div class="small" style="padding:6px 0;border-bottom:1px solid var(--line)"><b>${esc(r.kind || 'Property')}</b> ${r.area ? 'in ' + esc(r.area) : ''} ${r.budget_max ? '- up to ' + money(r.budget_max) : ''} ${r.size_label ? '- ' + esc(r.size_label) : ''}</div>`).join('') || '<p class="muted small" style="margin-top:0">No requirement saved.</p>'}
+      <div class="row l" style="margin-top:10px"><select id="rq_kind" style="width:auto;margin:0">${opts(KINDS)}</select><input id="rq_area" placeholder="Area / project" style="width:150px;margin:0"><input id="rq_bud" type="number" placeholder="Budget" style="width:130px;margin:0"><button class="sm" id="rq_add">Add</button></div></div>
 
-    <div class="card"><h3>Booking and payments</h3>
-      ${bk ? `<div class="row"><span>Price <b>${money(bk.price)}</b> - Paid <b class="ok">${money(paid)}</b> - Balance <b>${money(bk.price - paid)}</b></span><span class="badge s-booked">${bk.commission_pct}% commission</span></div>
+    <div class="card"><h3>Site visit</h3>
+      ${visits.map(v => `<div class="row small" style="padding:7px 0;border-bottom:1px solid var(--line)"><span>${fdt(v.scheduled_at)} - ${esc((projs.find(p => p.id === v.project_id) || {}).name || '')} <span class="badge ${v.status === 'planned' ? 's-visit' : ''}">${v.status}</span> ${esc(v.outcome || '')}</span>
+        <span class="row l">${v.status === 'planned' ? `<a class="btn wa sm" href="#" data-wa="${l.id}" data-kind="visit" data-extra="${esc(fdt(v.scheduled_at))}">Remind</a><button class="sm" data-vd="${v.id}">Done</button><button class="sm ghost" data-vn="${v.id}">No-show</button>` : ''}</span></div>`).join('')}
+      <div class="row l" style="margin-top:10px"><input type="datetime-local" id="sv" style="max-width:220px;margin:0"><select id="sv_pj" style="width:auto;margin:0"><option value="">Project</option>${projs.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select><button class="sm" id="svsave">Schedule</button></div></div>`}
+
+    <div class="card"><h3>Unit and booking</h3>
+      ${bk ? `<div class="row"><span>${esc(bunit ? bunit.code : 'Unit')} - Price <b>${money(bk.price)}</b> - Paid <b class="ok">${money(paid)}</b> - Balance <b>${money(bk.price - paid)}</b></span></div>
         <div class="bar" style="margin:10px 0"><i style="width:${Math.min(100, Math.round(paid / bk.price * 100))}%"></i></div>
-        <div class="row l" style="margin-bottom:8px"><button class="ghost sm" id="cplan">Copy client payment link</button><a class="btn wa sm" target="_blank" href="${wa('plan', l, planLink)}">Send link on WhatsApp</a></div>
-        <table><tr><th>Due</th><th>Amount</th><th>Status</th><th></th></tr>
-        ${ins.map(i => `<tr><td>${i.due_date}</td><td>${money(i.amount)}</td><td>${i.paid ? '<span class="badge s-booked">Paid</span>' : i.due_date < today() ? `<span class="badge s-lost">${daysLate(i.due_date)}d late</span>` : '<span class="badge">Due</span>'}</td>
-          <td>${i.paid ? '' : `<button class="sm" data-pay="${i.id}">Mark paid</button>`}</td></tr>`).join('')}</table>`
-      : `<p class="muted small" style="margin-top:0">Not booked yet. Fill this to create the booking and payment plan.</p>
-        <div class="g2"><div><label>Sale price (PKR)</label><input id="bk_price" type="number" value="${(prop ? prop.price : l.budget) || ''}"></div>
-        <div><label>Down payment (PKR)</label><input id="bk_down" type="number" value="0"></div>
-        <div><label>Number of installments</label><input id="bk_n" type="number" value="12"></div>
-        <div><label>First installment date</label><input id="bk_first" type="date" value="${addDays(30)}"></div>
-        <div><label>Agent commission (%)</label><input id="bk_com" type="number" value="0" step="0.1"></div></div>
-        <button id="bkgo">Book and create plan</button>`}</div>
+        ${broker ? '' : `<div class="row l" style="margin-bottom:8px"><button class="ghost sm" id="cplan">Copy client payment link</button><a class="btn wa sm" href="#" data-wa="${l.id}" data-kind="plan" data-extra="${esc(planLink)}">Send link</a></div>`}
+        <table><tr><th>Due</th><th>Item</th><th>Amount</th><th>Status</th></tr>${ins.map(i => `<tr><td>${i.due_date}</td><td>${esc(i.label)}</td><td>${money(i.amount)}</td><td>${i.balance <= 0 ? '<span class="badge s-booked">Paid</span>' : i.paid_amount > 0 ? `<span class="badge s-contacted">Part paid</span>` : i.due_date < today() ? `<span class="badge s-lost">${daysLate(i.due_date)}d late</span>` : '<span class="badge">Due</span>'}</td></tr>`).join('')}</table>
+        <h3 style="margin-top:14px">Booking checklist</h3>
+        ${steps.map(s => `<label style="display:flex;gap:10px;align-items:center;font-size:14px;color:var(--ink);padding:5px 0"><input type="checkbox" data-step="${s.id}" ${s.done ? 'checked' : ''} ${broker ? 'disabled' : ''} style="width:auto;margin:0"> ${esc(s.step)} <span class="small muted">${s.done ? 'done ' + s.done_on : 'by ' + (s.due_date || '')}</span></label>`).join('')}`
+      : broker ? '<p class="muted small" style="margin:0">No booking yet.</p>' : `
+        ${heldUnit ? `<p class="small" style="margin-top:0">Held: <b>${esc(heldUnit.code)}</b> until ${fdt(holds[0].expires_at)} <button class="ghost sm" id="rel">Release</button></p>` : ''}
+        <label>Choose unit</label><select id="bk_unit"><option value="">Select...</option>${pickable.map(u => `<option value="${u.id}" ${heldUnit && heldUnit.id === u.id ? 'selected' : ''}>${esc((u.projects || {}).name || '')} ${esc(u.code)} - ${esc(u.kind)} ${esc(u.size_label || '')} - ${money(u.price)} (${u.status})</option>`).join('')}</select>
+        <div class="row l"><button class="ghost" id="holdgo">Hold 48h</button><button id="bookgo">Book this unit</button></div>
+        <p class="small muted" style="margin-bottom:0">A held or booked unit is blocked for every other agent instantly.</p>`}</div>
 
     <div class="card"><h3>Timeline</h3>
-      <div class="row l"><input id="note" placeholder="Note: called, interested in 10 Marla, visit Sunday" style="margin:0;flex:1;min-width:180px"><button class="sm" id="addnote">Add</button></div>
-      ${(acts || []).map(a => `<div class="small" style="padding:9px 0;border-bottom:1px solid var(--line)"><b>${esc(a.kind)}</b> <span class="muted">- ${esc(agentName(a.agent_id))} - ${new Date(a.created_at).toLocaleString('en-GB')}</span><br>${esc(a.note)}</div>`).join('') || '<p class="muted small">No activity yet.</p>'}</div>`;
+      ${acts.map(a => `<div class="small" style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${esc(a.kind)}</b> <span class="muted">- ${esc(nameOf(a.actor_id))} - ${fdt(a.created_at)}</span><br>${esc(a.note)}</div>`).join('') || '<p class="muted small">No activity yet.</p>'}</div>`;
 
-  $('#call').addEventListener('click', () => { touch(l); logAct(l.id, 'call', 'Call started'); });
-  $('#wa').addEventListener('click', () => { touch(l); logAct(l.id, 'whatsapp', 'WhatsApp opened'); });
-  $('#ed').onclick = () => leadForm(l);
+  bindReach();
+  if (broker) return;
+  const outcome = async k => {
+    const map = { noanswer: ['No answer', 1, null], interested: ['Interested', 2, 'contacted'], later: ['Asked to call later', 1, null], no: ['Not interested', null, 'lost'] };
+    const [txt, days, stage] = map[k], patch = {};
+    if (days) patch.next_follow_up = addDays(days);
+    if (stage === 'lost'){ const r = prompt('Why was this lead lost? (price, location, bought elsewhere...)'); if (r === null) return; patch.stage = 'lost'; patch.lost_reason = r.trim() || null; }
+    else if (stage && l.stage === 'new') patch.stage = stage;
+    if (await upd(l.id, patch)){ await logAct(l.id, 'outcome', txt); route(); }
+  };
+  document.querySelectorAll('[data-oc]').forEach(b => b.onclick = () => outcome(b.dataset.oc));
+  $('#vu').onclick = () => voice('note', 'ur-PK'); $('#ve').onclick = () => voice('note', 'en-IN');
+  $('#addnote').onclick = async () => { const n = val('note').trim(); if (!n) return; await logAct(l.id, 'note', n); route(); };
   document.querySelectorAll('[data-st]').forEach(b => b.onclick = async () => {
-    let patch = { stage: b.dataset.st };
-    if (patch.stage === 'lost'){ const r = prompt('Why was this lead lost? (price, location, bought elsewhere, not serious...)'); if (r === null) return; patch.lost_reason = r.trim() || null; }
-    if (!l.first_contact_at) patch.first_contact_at = new Date().toISOString();
-    if (await upd(l.id, patch)){ await logAct(l.id, 'stage', 'Moved to ' + stageLabel(patch.stage)); route(); }
-  });
-  document.querySelectorAll('[data-pr]').forEach(b => b.onclick = async () => { if (await upd(l.id, { priority: b.dataset.pr })) route(); });
+    const patch = { stage: b.dataset.st };
+    if (patch.stage === 'lost'){ const r = prompt('Why was this lead lost?'); if (r === null) return; patch.lost_reason = r.trim() || null; }
+    if (await upd(l.id, patch)){ await logAct(l.id, 'stage', 'Moved to ' + stageLabel(patch.stage)); route(); } });
+  document.querySelectorAll('[data-pr]').forEach(b => b.onclick = async () => { if (await upd(l.id, { temperature: b.dataset.pr })) route(); });
   document.querySelectorAll('[data-fu]').forEach(b => b.onclick = async () => { const n = Number(b.dataset.fu); if (await upd(l.id, { next_follow_up: n ? addDays(n) : null })) route(); });
   $('#fusave').onclick = async () => { if (await upd(l.id, { next_follow_up: val('fudate') || null })) route(); };
+  if ($('#reag')) $('#reag').onchange = async e => { if (await upd(l.id, { agent_id: e.target.value || null })){ await logAct(l.id, 'assign', 'Assigned to ' + nameOf(e.target.value)); route(); } };
+  $('#rq_add').onclick = async () => {
+    const { error } = await sb.from('lead_requirements').insert({ agency_id: S.p.agency_id, lead_id: l.id, kind: val('rq_kind'), area: val('rq_area').trim() || null, budget_max: Number(val('rq_bud')) || null });
+    if (error) toast(error.message); else route(); };
   $('#svsave').onclick = async () => {
     const v = val('sv'); if (!v) return toast('Pick date and time');
-    const patch = { site_visit_at: new Date(v).toISOString() }; if (['new','contacted'].includes(l.stage)) patch.stage = 'visit';
-    if (await upd(l.id, patch)){ await logAct(l.id, 'visit', 'Site visit scheduled for ' + v.replace('T', ' ')); route(); }
-  };
-  if (l.site_visit_at) $('#svdone').onclick = async () => {
+    const { error } = await sb.from('site_visits').insert({ agency_id: S.p.agency_id, lead_id: l.id, project_id: val('sv_pj') || null, scheduled_at: new Date(v).toISOString(), created_by: S.user.id });
+    if (error) return toast(error.message);
+    if (['new','contacted'].includes(l.stage)) await upd(l.id, { stage: 'visit' });
+    await logAct(l.id, 'visit', 'Site visit scheduled for ' + v.replace('T', ' ')); route(); };
+  document.querySelectorAll('[data-vd]').forEach(b => b.onclick = async () => {
     const out = prompt('How did the visit go? (liked it, wants discount, bringing family...)'); if (out === null) return;
-    if (await upd(l.id, { site_visit_at: null, next_follow_up: addDays(1), stage: ['new','contacted','visit'].includes(l.stage) ? 'negotiation' : l.stage })){
-      await logAct(l.id, 'visit', 'Visit done. ' + (out.trim() || 'No remarks') + ' - follow-up set for tomorrow'); route(); }
-  };
-  document.querySelectorAll('[data-link]').forEach(b => b.onclick = async () => { if (await upd(l.id, { property_id: b.dataset.link })){ await logAct(l.id, 'property', 'Property linked'); route(); } });
-  $('#addnote').onclick = async () => { const n = val('note').trim(); if (!n) return; await touch(l); await logAct(l.id, 'note', n); route(); };
+    await sb.from('site_visits').update({ status: 'done', outcome: out.trim() || null }).eq('id', b.dataset.vd);
+    await upd(l.id, { next_follow_up: addDays(1), stage: ['new','contacted','visit'].includes(l.stage) ? 'negotiation' : l.stage });
+    await logAct(l.id, 'visit', 'Visit done. ' + (out.trim() || 'No remarks')); route(); });
+  document.querySelectorAll('[data-vn]').forEach(b => b.onclick = async () => {
+    await sb.from('site_visits').update({ status: 'no_show' }).eq('id', b.dataset.vn);
+    await upd(l.id, { next_follow_up: addDays(1) }); await logAct(l.id, 'visit', 'No-show'); route(); });
   if (bk){
     $('#cplan').onclick = () => { navigator.clipboard.writeText(planLink); toast('Client link copied'); };
-    document.querySelectorAll('[data-pay]').forEach(b => b.onclick = () => markPaid(ins.find(i => i.id === b.dataset.pay), l));
-  } else $('#bkgo').onclick = () => bookLead(l, prop);
-}
-
-async function markPaid(inst, lead){
-  const { error } = await sb.from('installments').update({ paid: true, paid_on: today() }).eq('id', inst.id);
-  if (error) return toast(error.message);
-  const m = modal(`<h3>Payment recorded</h3><p>${money(inst.amount)} marked as paid.</p>
-    <div class="row l"><a class="btn wa" target="_blank" href="${wa('receipt', lead, inst)}" id="rc">Send receipt on WhatsApp</a><button class="ghost" id="rcx">Done</button></div>`);
-  $('#rc').onclick = () => setTimeout(() => { m.close(); route(); }, 300);
-  $('#rcx').onclick = () => { m.close(); route(); };
-}
-
-async function bookLead(l, prop){
-  const price = Number(val('bk_price')) || 0, down = Number(val('bk_down')) || 0, n = Math.max(1, Number(val('bk_n')) || 1);
-  const firstDue = val('bk_first'), pct = Number(val('bk_com')) || 0;
-  if (!price || !firstDue) return toast('Price and first installment date are needed');
-  if (down > price) return toast('Down payment is more than the price');
-  const { data: bk, error } = await sb.from('bookings').insert({ agency_id: S.profile.agency_id, lead_id: l.id, property_id: l.property_id || null,
-    agent_id: l.agent_id, price, commission_pct: pct }).select().single();
-  if (error) return toast(error.message);
-  const rest = price - down, per = Math.floor(rest / n), rows = [];
-  if (down > 0) rows.push({ agency_id: S.profile.agency_id, booking_id: bk.id, due_date: today(), amount: down, paid: true, paid_on: today() });
-  if (rest > 0) for (let i = 0; i < n; i++) rows.push({ agency_id: S.profile.agency_id, booking_id: bk.id, due_date: addMonths(firstDue, i), amount: i === n - 1 ? rest - per * (n - 1) : per });
-  const r = await sb.from('installments').insert(rows);
-  if (r.error) return toast(r.error.message);
-  if (l.property_id) await sb.from('properties').update({ status: 'Booked' }).eq('id', l.property_id);
-  if (await upd(l.id, { stage: 'booked', next_follow_up: null, first_contact_at: l.first_contact_at || new Date().toISOString() })){
-    await logAct(l.id, 'booking', `Booked for ${money(price)}, ${n} installments`); toast('Booked'); route(); }
-}
-
-/* ---------- properties ---------- */
-let PF = { status: '', type: '', q: '' };
-const PROP_HEAD = ['code','title','type','status','project','block','city','size','price_pkr','owner_phone','notes'];
-async function renderProperties(){
-  shell('properties');
-  const { data } = await sb.from('properties').select('*').order('title');
-  const all = data || [], owner = S.profile.role === 'owner';
-  const P = all.filter(p => (!PF.status || p.status === PF.status) && (!PF.type || p.type === PF.type) && (!PF.q || (p.title + ' ' + (p.project || '') + ' ' + (p.block || '') + ' ' + p.code).toLowerCase().includes(PF.q)));
-  const byId = Object.fromEntries(P.map(p => [p.id, p]));
-  const cnt = s => all.filter(p => p.status === s).length;
-  $('#main').innerHTML = `<div class="row"><div><h1>Properties</h1><p class="sub">Live inventory - ${cnt('Available')} available worth ${money(sumAmt(all.filter(p => p.status === 'Available').map(p => ({ amount: p.price }))))}</p></div>
-      <div class="row l"><button id="pa">${icon('plus')}Add</button><button class="ghost" id="pi">Import CSV</button><button class="ghost" id="pe">Export</button><button class="ghost" id="pt">CSV template</button></div></div>
-    <input type="file" id="pfile" accept=".csv" hidden>
-    <div class="grid">${PSTAT.map(s => `<div class="kpi"><span>${s}</span><b>${cnt(s)}</b></div>`).join('')}</div>
-    <div class="row l"><select id="fs" style="max-width:190px"><option value="">All status</option>${opts(PSTAT, PF.status)}</select>
-      <select id="ft" style="max-width:190px"><option value="">All types</option>${opts(PTYPES, PF.type)}</select>
-      <input id="fq" placeholder="Search project, block, code" value="${esc(PF.q)}" style="max-width:280px"></div>
-    <div class="cols">${P.map(p => `<div class="card"><div class="row"><b>${esc(p.title)}</b><span class="badge p-${p.status}">${p.status}</span></div>
-      <p class="small muted" style="margin:4px 0">${esc(p.type)} - ${esc(p.project || '')} ${esc(p.block || '')} ${p.city ? '- ' + esc(p.city) : ''}</p>
-      <div class="row"><span><b>${money(p.price)}</b> <span class="small muted">${esc(p.size || '')}</span></span><span class="small muted">${esc(p.code)}</span></div>
-      <div class="row l" style="margin-top:10px"><select data-pst="${p.id}" style="width:auto;margin:0">${opts(PSTAT, p.status)}</select>
-        <button class="ghost sm" data-ep="${p.id}">Edit</button>${owner ? `<button class="danger sm" data-dp="${p.id}">Delete</button>` : ''}</div></div>`).join('') || '<div class="card empty">No properties yet. Add one, or import a CSV.</div>'}</div>`;
-  $('#fs').onchange = e => { PF.status = e.target.value; renderProperties(); };
-  $('#ft').onchange = e => { PF.type = e.target.value; renderProperties(); };
-  $('#fq').onchange = e => { PF.q = e.target.value.trim().toLowerCase(); renderProperties(); };
-  $('#pa').onclick = () => propertyForm(null);
-  $('#pi').onclick = () => $('#pfile').click();
-  $('#pfile').onchange = e => { const f = e.target.files[0]; if (f) f.text().then(importProperties); };
-  $('#pt').onclick = () => download('properties-template.csv', csvText([PROP_HEAD,
-    ['P-001','10 Marla House','House','Available','Awan Town','Block A','Lahore','10 Marla',15000000,'03001234567','Corner plot'],
-    ['P-002','5 Marla Plot','Plot','Available','Park View','Phase 2','Lahore','5 Marla',4500000,'03007654321','Near main road']]));
-  $('#pe').onclick = () => download('properties.csv', csvText([PROP_HEAD, ...all.map(p => [p.code, p.title, p.type, p.status, p.project, p.block, p.city, p.size, p.price, p.owner_phone, p.notes])]));
-  document.querySelectorAll('[data-pst]').forEach(s => s.onchange = async () => {
-    const { error } = await sb.from('properties').update({ status: s.value }).eq('id', s.dataset.pst);
-    if (error) toast(error.message); else { toast('Status updated'); renderProperties(); } });
-  document.querySelectorAll('[data-ep]').forEach(b => b.onclick = () => propertyForm(byId[b.dataset.ep]));
-  document.querySelectorAll('[data-dp]').forEach(b => b.onclick = async () => {
-    if (!confirm('Delete this property? This cannot be undone.')) return;
-    const { error } = await sb.from('properties').delete().eq('id', b.dataset.dp);
-    if (error) toast(error.message); else renderProperties(); });
-}
-async function importProperties(text){
-  const rows = parseCSV(text);
-  if (rows.length < 2) return toast('The CSV file is empty');
-  const head = rows[0].map(h => h.trim().toLowerCase().replace(/\s+/g, '_'));
-  if (head.indexOf('title') < 0) return toast('CSV needs a "title" column. Use the template.');
-  const map = new Map();
-  for (const r of rows.slice(1)){
-    const g = k => { const i = head.indexOf(k); return i >= 0 ? (r[i] || '').trim() : ''; };
-    const title = g('title'); if (!title) continue;
-    const code = g('code') || ('P-' + Math.random().toString(36).slice(2, 7).toUpperCase());
-    const st = PSTAT.find(s => s.toLowerCase() === g('status').toLowerCase()) || 'Available';
-    const ty = PTYPES.find(s => s.toLowerCase() === g('type').toLowerCase()) || 'Plot';
-    map.set(code, { agency_id: S.profile.agency_id, code, title, type: ty, status: st, project: g('project') || null, block: g('block') || null,
-      city: g('city') || null, size: g('size') || null, price: Number(g('price_pkr').replace(/,/g, '')) || null, owner_phone: g('owner_phone') || null, notes: g('notes') || null });
+    document.querySelectorAll('[data-step]').forEach(c => c.onchange = async () => {
+      await sb.from('booking_steps').update({ done: c.checked, done_on: c.checked ? today() : null }).eq('id', c.dataset.step); route(); });
+  } else {
+    if ($('#rel')) $('#rel').onclick = async () => { const { error } = await sb.rpc('release_hold', { p_unit: heldUnit.id }); if (error) toast(error.message); else route(); };
+    $('#holdgo').onclick = async () => {
+      const u = val('bk_unit'); if (!u) return toast('Choose a unit first');
+      const { data: r, error } = await sb.rpc('hold_unit', { p_unit: u, p_lead: l.id, p_hours: 48 });
+      if (error) return toast(error.message);
+      if (!r.ok) return toast(r.error); toast('Unit held for 48 hours'); route(); };
+    $('#bookgo').onclick = () => {
+      const u = units.find(x => x.id === val('bk_unit')); if (!u) return toast('Choose a unit first');
+      const m = modal(`<h3>Book ${esc(u.code)}</h3>
+        <div class="g2"><div><label>Sale price (PKR)</label><input id="b_price" type="number" value="${u.price || ''}"></div>
+        <div><label>Down payment (PKR)</label><input id="b_down" type="number" value="0"></div>
+        <div><label>Number of installments</label><input id="b_n" type="number" value="12"></div>
+        <div><label>Gap between (months)</label><input id="b_gap" type="number" value="1"></div>
+        <div><label>First installment date</label><input id="b_first" type="date" value="${addDays(30)}"></div></div>
+        <div class="row"><button id="b_go" class="big">Confirm booking</button><button class="ghost" id="b_x">Cancel</button></div>`);
+      $('#b_x').onclick = () => m.close();
+      $('#b_go').onclick = async () => {
+        const { error } = await sb.rpc('book_unit', { p_lead: l.id, p_unit: u.id, p_price: Number(val('b_price')), p_down: Number(val('b_down')) || 0,
+          p_n: Number(val('b_n')) || 1, p_first_due: val('b_first'), p_gap_months: Number(val('b_gap')) || 1 });
+        if (error) return toast(error.message);
+        m.close(); toast('Booked'); route(); };
+    };
   }
-  const items = [...map.values()];
-  if (!items.length) return toast('No valid rows found');
-  const { error } = await sb.from('properties').upsert(items, { onConflict: 'agency_id,code' });
-  if (error) return toast(error.message);
-  toast('Imported ' + items.length + ' properties'); renderProperties();
 }
-function propertyForm(p){
-  const v = p || {};
-  const m = modal(`<h3>${p ? 'Edit property' : 'Add property'}</h3>
-    <label>Title</label><input id="p_title" value="${esc(v.title)}" placeholder="10 Marla House">
-    <div class="g2">
-      <div><label>Code</label><input id="p_code" value="${esc(v.code)}" placeholder="auto if empty"></div>
-      <div><label>Type</label><select id="p_type">${opts(PTYPES, v.type || 'Plot')}</select></div>
-      <div><label>Status</label><select id="p_status">${opts(PSTAT, v.status || 'Available')}</select></div>
-      <div><label>Price (PKR)</label><input id="p_price" type="number" value="${v.price || ''}"></div>
-      <div><label>Project / society</label><input id="p_project" value="${esc(v.project)}"></div>
-      <div><label>Block / phase</label><input id="p_block" value="${esc(v.block)}"></div>
-      <div><label>City</label><input id="p_city" value="${esc(v.city)}"></div>
-      <div><label>Size</label><input id="p_size" value="${esc(v.size)}" placeholder="10 Marla"></div>
-      <div><label>Owner phone</label><input id="p_owner" value="${esc(v.owner_phone)}"></div></div>
-    <label>Notes</label><textarea id="p_notes" rows="2">${esc(v.notes)}</textarea>
-    <div class="row"><button id="p_save">Save</button><button class="ghost" id="p_cancel">Cancel</button></div>`);
-  $('#p_cancel').onclick = () => m.close();
-  $('#p_save').onclick = async () => {
-    const title = val('p_title').trim(); if (!title) return toast('Title is needed');
-    const row = { title, code: val('p_code').trim() || ('P-' + Math.random().toString(36).slice(2, 7).toUpperCase()), type: val('p_type'), status: val('p_status'),
-      price: Number(val('p_price')) || null, project: val('p_project').trim() || null, block: val('p_block').trim() || null, city: val('p_city').trim() || null,
-      size: val('p_size').trim() || null, owner_phone: val('p_owner').trim() || null, notes: val('p_notes').trim() || null };
-    const r = p ? await sb.from('properties').update(row).eq('id', p.id) : await sb.from('properties').insert({ ...row, agency_id: S.profile.agency_id });
-    if (r.error) return toast(r.error.message.includes('duplicate') ? 'This code is already used' : r.error.message);
-    m.close(); toast('Saved'); renderProperties();
-  };
+
+/* ---------- units ---------- */
+let UF = { project: '', status: '' };
+async function renderUnits(){
+  shell('units');
+  const [U, P] = await Promise.all([
+    sb.from('units').select('*, projects(name)').order('code'),
+    sb.from('projects').select('*').order('name')]);
+  const all = U.data || [], projs = P.data || [];
+  const list = all.filter(u => (!UF.project || u.project_id === UF.project) && (!UF.status || u.status === UF.status));
+  const cnt = s => all.filter(u => u.status === s).length;
+  $('#main').innerHTML = `<div class="row"><div><h1>Units</h1><p class="sub">${cnt('available')} available worth ${money(sum(all.filter(u => u.status === 'available'), 'price'))}</p></div>
+      ${isMgr() ? `<div class="row l"><button class="ghost" id="np">New project</button><button id="nu">${icon('plus')}Add unit</button></div>` : ''}</div>
+    <div class="grid">${['available','held','booked','blocked'].map(s => `<div class="kpi"><span>${s[0].toUpperCase() + s.slice(1)}</span><b>${cnt(s)}</b></div>`).join('')}</div>
+    <div class="row l"><select id="fp" style="max-width:220px"><option value="">All projects</option>${projs.map(p => `<option value="${p.id}" ${UF.project === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
+      <select id="fs" style="max-width:170px"><option value="">All status</option>${['available','held','booked','sold','blocked'].map(s => `<option ${UF.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
+    <div class="cols">${list.map(u => `<div class="card"><div class="row"><b>${esc(u.code)}</b><span class="badge u-${u.status}">${u.status}</span></div>
+      <p class="small muted" style="margin:4px 0">${esc((u.projects || {}).name || 'No project')} ${esc(u.block || '')} - ${esc(u.kind)} ${esc(u.size_label || '')}</p>
+      <div class="row"><b>${money(u.price)}</b>${isMgr() && ['available','blocked'].includes(u.status) ? `<button class="ghost sm" data-tb="${u.id}" data-to="${u.status === 'available' ? 'blocked' : 'available'}">${u.status === 'available' ? 'Block' : 'Unblock'}</button>` : ''}${isMgr() && u.status === 'held' ? `<button class="ghost sm" data-rel="${u.id}">Release hold</button>` : ''}</div></div>`).join('') || '<div class="card empty">No units yet.</div>'}</div>`;
+  $('#fp').onchange = e => { UF.project = e.target.value; renderUnits(); };
+  $('#fs').onchange = e => { UF.status = e.target.value; renderUnits(); };
+  if ($('#np')) $('#np').onclick = () => {
+    const m = modal(`<h3>New project</h3><label>Name</label><input id="pj_n"><label>City</label><input id="pj_c"><label>Handover date</label><input id="pj_h" type="date">
+      <div class="row"><button id="pj_s">Save</button><button class="ghost" id="pj_x">Cancel</button></div>`);
+    $('#pj_x').onclick = () => m.close();
+    $('#pj_s').onclick = async () => { if (!val('pj_n').trim()) return toast('Name is needed');
+      const { error } = await sb.from('projects').insert({ agency_id: S.p.agency_id, name: val('pj_n').trim(), city: val('pj_c').trim() || null, handover_date: val('pj_h') || null });
+      if (error) return toast(error.message); m.close(); renderUnits(); }; };
+  if ($('#nu')) $('#nu').onclick = () => {
+    if (!projs.length) return toast('Create a project first');
+    const m = modal(`<h3>Add units</h3><label>Project</label><select id="u_pj">${projs.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select>
+      <div class="g2"><div><label>Code (or prefix)</label><input id="u_code" placeholder="A-101"></div><div><label>How many (auto-number)</label><input id="u_cnt" type="number" value="1" min="1" max="200"></div>
+      <div><label>Block</label><input id="u_blk"></div><div><label>Type</label><select id="u_kind">${opts(KINDS)}</select></div>
+      <div><label>Size</label><input id="u_size" placeholder="10 Marla"></div><div><label>Price (PKR)</label><input id="u_price" type="number"></div></div>
+      <p class="small muted">If you add more than 1, codes become A-101-1, A-101-2 and so on.</p>
+      <div class="row"><button id="u_s">Save</button><button class="ghost" id="u_x">Cancel</button></div>`);
+    $('#u_x').onclick = () => m.close();
+    $('#u_s').onclick = async () => {
+      const code = val('u_code').trim(), n = Math.min(200, Math.max(1, Number(val('u_cnt')) || 1)); if (!code) return toast('Code is needed');
+      const rows = Array.from({ length: n }, (_, i) => ({ agency_id: S.p.agency_id, project_id: val('u_pj'), code: n > 1 ? `${code}-${i + 1}` : code, block: val('u_blk').trim() || null,
+        kind: val('u_kind'), size_label: val('u_size').trim() || null, price: Number(val('u_price')) || null }));
+      const { error } = await sb.from('units').insert(rows);
+      if (error) return toast(error.message.includes('duplicate') ? 'One of these codes already exists' : error.message);
+      m.close(); renderUnits(); }; };
+  document.querySelectorAll('[data-tb]').forEach(b => b.onclick = async () => { await sb.from('units').update({ status: b.dataset.to }).eq('id', b.dataset.tb); renderUnits(); });
+  document.querySelectorAll('[data-rel]').forEach(b => b.onclick = async () => { const { error } = await sb.rpc('release_hold', { p_unit: b.dataset.rel }); if (error) toast(error.message); renderUnits(); });
 }
 
 /* ---------- payments ---------- */
 async function renderPayments(){
   shell('payments');
-  const [{ data: ins }, { data: bks }, { data: lds }] = await Promise.all([
-    sb.from('installments').select('*').order('due_date'), sb.from('bookings').select('*'), sb.from('leads').select('id,name,phone,agent_id')]);
-  const I = ins || [], B = new Map((bks || []).map(b => [b.id, b])), Ld = new Map((lds || []).map(l => [l.id, l]));
+  const canReceive = ['owner','manager','accounts'].includes(S.p.role);
+  const [st, bk, rc] = await Promise.all([
+    sb.from('installment_status').select('*').gt('balance', 0).order('due_date'),
+    sb.from('bookings').select('id,lead_id,price,units(code),leads(name)').neq('status','cancelled'),
+    sb.from('receipts').select('*').eq('void', false).order('created_at', { ascending: false })]);
+  const I = st.data || [], B = new Map((bk.data || []).map(b => [b.id, b])), R = rc.data || [];
+  LM = Object.fromEntries((bk.data || []).filter(b => b.leads).map(b => [b.lead_id, { name: b.leads.name }]));
   const t = today(), mo = t.slice(0, 8) + '01', w = addDays(7);
-  const unpaid = I.filter(i => !i.paid), overdue = unpaid.filter(i => i.due_date < t), next = unpaid.filter(i => i.due_date >= t && i.due_date <= w);
-  const collected = I.filter(i => i.paid && (i.paid_on || '') >= mo);
-  const leadOf = i => { const b = B.get(i.booking_id); return b ? Ld.get(b.lead_id) : null; };
-  const row = i => { const l = leadOf(i) || { name: '-', phone: '' };
-    return `<div class="card row" style="padding:12px 14px"><span><b>${esc(l.name)}</b> ${i.due_date < t ? `<span class="badge s-lost">${daysLate(i.due_date)}d late</span>` : '<span class="badge">Due soon</span>'}<br>
-      <span class="small muted">${money(i.amount)} - due ${i.due_date}</span></span>
-      <span class="row l"><a class="btn wa sm" target="_blank" href="${wa('due', l, i)}">Remind</a><button class="sm" data-pay="${i.id}">Mark paid</button></span></div>`; };
-  const books = (bks || []).map(b => { const its = I.filter(i => i.booking_id === b.id), paid = sumAmt(its.filter(i => i.paid)); return { b, l: Ld.get(b.lead_id), paid }; });
-  $('#main').innerHTML = `<h1>Payments</h1><p class="sub">Collections, reminders and booking balances</p>
-    <div class="grid"><div class="kpi ${overdue.length ? 'alert' : ''}"><span>Overdue</span><b>${money(sumAmt(overdue))}</b><small>${overdue.length} installment(s)</small></div>
-      <div class="kpi"><span>Due in 7 days</span><b>${money(sumAmt(next))}</b><small>${next.length} installment(s)</small></div>
-      <div class="kpi"><span>Collected this month</span><b class="ok">${money(sumAmt(collected))}</b></div>
-      <div class="kpi"><span>Total outstanding</span><b>${money(sumAmt(unpaid))}</b></div></div>
+  const overdue = I.filter(i => i.due_date < t), next = I.filter(i => i.due_date >= t && i.due_date <= w);
+  const collected = R.filter(r => r.received_on >= mo);
+  const who = i => { const b = B.get(i.booking_id) || {}; return { name: (b.leads || {}).name || 'Client', unit: (b.units || {}).code || '', lead_id: b.lead_id }; };
+  const row = i => { const x = who(i);
+    return `<div class="card row" style="padding:12px 14px"><span><b>${esc(x.name)}</b> <span class="small muted">${esc(x.unit)}</span> ${i.due_date < t ? `<span class="badge s-lost">${daysLate(i.due_date)}d late</span>` : '<span class="badge">Due soon</span>'}<br>
+      <span class="small muted">${esc(i.label)} - balance ${money(i.balance)} - due ${i.due_date}</span></span>
+      <span class="row l">${S.p.role !== 'accounts' && x.lead_id ? `<a class="btn wa sm" href="#" data-wa="${x.lead_id}" data-kind="due" data-extra="${esc(JSON.stringify({ balance: i.balance, due_date: i.due_date }))}">Remind</a>` : ''}
+      ${canReceive ? `<button class="sm" data-rc="${i.booking_id}" data-amt="${i.balance}">Receive</button>` : ''}</span></div>`; };
+  $('#main').innerHTML = `<h1>Payments</h1><p class="sub">Receipts are the single source of truth. Paid clients never get a reminder.</p>
+    <div class="grid"><div class="kpi ${overdue.length ? 'alert' : ''}"><span>Overdue</span><b>${money(sum(overdue, 'balance'))}</b><small>${overdue.length} item(s)</small></div>
+      <div class="kpi"><span>Due in 7 days</span><b>${money(sum(next, 'balance'))}</b><small>${next.length} item(s)</small></div>
+      <div class="kpi"><span>Collected this month</span><b class="ok">${money(sum(collected))}</b></div>
+      <div class="kpi"><span>Total outstanding</span><b>${money(sum(I, 'balance'))}</b></div></div>
+    ${canReceive ? '<button id="newrc" class="big">Record a receipt</button>' : ''}
     ${overdue.length ? `<h2>Overdue</h2>${overdue.map(row).join('')}` : ''}
     <h2>Due in the next 7 days</h2>${next.map(row).join('') || '<div class="card empty">Nothing due this week.</div>'}
-    <h2>All bookings</h2>${books.map(({ b, l, paid }) => `<a class="card lead" href="#/lead/${b.lead_id}"><div class="row"><b>${esc(l ? l.name : '-')}</b><span class="small muted">${money(paid)} of ${money(b.price)}</span></div>
-      <div class="bar" style="margin-top:8px"><i style="width:${Math.min(100, Math.round(paid / b.price * 100))}%"></i></div></a>`).join('') || '<div class="card empty">No bookings yet.</div>'}`;
-  document.querySelectorAll('[data-pay]').forEach(b => b.onclick = () => { const i = I.find(x => x.id === b.dataset.pay); markPaid(i, leadOf(i) || { name: '', phone: '' }); });
+    <h2>Recent receipts</h2><div class="card">${R.slice(0, 15).map(r => { const b = B.get(r.booking_id) || {};
+      return `<div class="row small" style="padding:7px 0;border-bottom:1px solid var(--line)"><span><b>${money(r.amount)}</b> - ${esc((b.leads || {}).name || '')} ${esc((b.units || {}).code || '')}<br><span class="muted">${r.received_on} - ${esc(r.method)} ${esc(r.reference || '')}</span></span>
+      ${['owner','accounts'].includes(S.p.role) ? `<button class="danger sm" data-void="${r.id}">Void</button>` : ''}</div>`; }).join('') || '<p class="muted small" style="margin:0">No receipts yet.</p>'}</div>`;
+  bindReach();
+  const receive = (bid, amt) => {
+    const m = modal(`<h3>Record receipt</h3>
+      <label>Booking</label><select id="r_b">${[...B.values()].map(b => `<option value="${b.id}" ${b.id === bid ? 'selected' : ''}>${esc((b.leads || {}).name || 'Client')} - ${esc((b.units || {}).code || '')}</option>`).join('')}</select>
+      <div class="g2"><div><label>Amount (PKR)</label><input id="r_a" type="number" value="${amt || ''}"></div><div><label>Method</label><select id="r_m">${opts(['Cash','Bank transfer','Cheque','Online'])}</select></div>
+      <div><label>Reference</label><input id="r_r" placeholder="slip / cheque no"></div><div><label>Date</label><input id="r_d" type="date" value="${t}"></div></div>
+      <div class="row"><button id="r_go" class="big">Save receipt</button><button class="ghost" id="r_x">Cancel</button></div>`);
+    $('#r_x').onclick = () => m.close();
+    $('#r_go').onclick = async () => {
+      const a = Number(val('r_a')); if (!a || a <= 0 || !val('r_b')) return toast('Booking and amount are needed');
+      const { error } = await sb.from('receipts').insert({ agency_id: S.p.agency_id, booking_id: val('r_b'), amount: a, method: val('r_m'), reference: val('r_r').trim() || null, received_on: val('r_d') || t, received_by: S.user.id });
+      if (error) return toast(error.message); m.close(); toast('Receipt saved. Ledger updated.'); renderPayments(); };
+  };
+  if ($('#newrc')) $('#newrc').onclick = () => receive(null, null);
+  document.querySelectorAll('[data-rc]').forEach(b => b.onclick = () => receive(b.dataset.rc, b.dataset.amt));
+  document.querySelectorAll('[data-void]').forEach(b => b.onclick = async () => {
+    const why = prompt('Reason for voiding this receipt?'); if (!why) return;
+    const { error } = await sb.from('receipts').update({ void: true, void_reason: why }).eq('id', b.dataset.void);
+    if (error) toast(error.message); else renderPayments(); });
 }
 
-/* ---------- more (mobile menu) ---------- */
+/* ---------- earnings / commissions ---------- */
+async function renderEarn(){
+  shell('earn');
+  const { data } = await sb.from('commissions').select('*, bookings(price, units(code), leads(name))').order('id');
+  const C = data || [], mine = ['owner','manager','accounts'].includes(S.p.role) ? C : C.filter(c => c.payee_id === S.p.id);
+  $('#main').innerHTML = `<h1>${S.p.role === 'broker' ? 'Earnings' : 'Commission'}</h1><p class="sub">Created automatically when a booking is made</p>
+    <div class="grid"><div class="kpi"><span>Pending</span><b>${money(sum(mine.filter(c => c.status !== 'paid'), 'amount'))}</b></div>
+      <div class="kpi"><span>Paid</span><b class="ok">${money(sum(mine.filter(c => c.status === 'paid'), 'amount'))}</b></div></div>
+    ${mine.map(c => `<div class="card row"><span><b>${esc(nameOf(c.payee_id))}</b> - ${esc(((c.bookings || {}).units || {}).code || '')} ${esc(((c.bookings || {}).leads || {}).name || '')}<br><span class="small muted">${c.pct}% of ${money((c.bookings || {}).price)} = <b>${money(c.amount)}</b></span></span>
+      <span class="row l"><span class="badge ${c.status === 'paid' ? 's-booked' : 's-contacted'}">${c.status}</span>${['owner','accounts'].includes(S.p.role) && c.status !== 'paid' ? `<button class="sm" data-cp="${c.id}">Mark paid</button>` : ''}</span></div>`).join('') || '<div class="card empty">No commission yet.</div>'}`;
+  document.querySelectorAll('[data-cp]').forEach(b => b.onclick = async () => {
+    const { error } = await sb.from('commissions').update({ status: 'paid', paid_on: today() }).eq('id', b.dataset.cp);
+    if (error) toast(error.message); else renderEarn(); });
+}
+
+/* ---------- more ---------- */
 function renderMore(){
   shell('more');
-  const owner = S.profile.role === 'owner';
-  $('#main').innerHTML = `<h1>More</h1><p class="sub">${esc(S.profile.full_name)} - ${owner ? 'Owner' : 'Agent'}</p>
-    ${owner ? `<a class="card lead row" href="#/reports"><b>Reports</b><span class="muted">&rarr;</span></a><a class="card lead row" href="#/team"><b>Team</b><span class="muted">&rarr;</span></a><a class="card lead row" href="#/settings"><b>Settings</b><span class="muted">&rarr;</span></a>` : ''}
+  const { extra } = navFor();
+  $('#main').innerHTML = `<h1>More</h1><p class="sub">${esc(S.p.full_name)} - ${S.p.role}</p>
+    ${extra.map(([k,t]) => `<a class="card lead row" href="#/${k}"><b>${t}</b><span class="muted">&rarr;</span></a>`).join('')}
     <div class="card"><h3>Add to home screen</h3><p class="small muted" style="margin:0">Android Chrome: menu (3 dots) &gt; Add to Home screen. iPhone Safari: Share &gt; Add to Home Screen.</p></div>
     <button class="ghost" id="so" style="width:100%;justify-content:center">Sign out</button>`;
   $('#so').onclick = () => sb.auth.signOut().then(() => { location.hash = ''; route(); });
@@ -733,30 +735,36 @@ async function renderTeam(){
   shell('team');
   const { data: ls } = await sb.from('leads').select('agent_id,stage');
   const counts = {}; (ls || []).forEach(l => { if (!['booked','lost'].includes(l.stage)) counts[l.agent_id] = (counts[l.agent_id] || 0) + 1; });
-  const link = `${location.origin}${location.pathname}#/join/${S.agency.invite_code}`;
-  $('#main').innerHTML = `<h1>Team</h1><p class="sub">Add agents, and never lose leads when someone leaves</p>
-    <div class="card"><h3>Add an agent</h3>
-      <p class="muted small" style="margin-top:0">Send this link on WhatsApp. The agent creates his own login. You never see or set his password.</p>
-      <input readonly value="${esc(link)}"><div class="row l"><button id="cp">Copy invite link</button><button class="ghost" id="rc">Make new link</button></div>
-      <p class="small muted">A new link stops the old one from working.</p></div>
-    <h2>Members</h2>${S.team.map(t => `<div class="card row"><span class="row l" style="gap:12px"><span class="avatar">${esc(t.full_name.slice(0,1).toUpperCase())}</span>
-      <span><b>${esc(t.full_name)}</b> <span class="badge">${t.role}</span> ${t.active ? '' : '<span class="badge s-lost">Disabled</span>'}<br><span class="small muted">${counts[t.id] || 0} open leads</span></span></span>
-      <span class="row l">${t.id === S.user.id ? '<span class="small muted">You</span>' : `<button class="ghost sm" data-tr="${t.id}">Transfer leads</button><button class="${t.active ? 'danger' : 'ghost'} sm" data-tog="${t.id}" data-to="${t.active ? 0 : 1}">${t.active ? 'Disable' : 'Enable'}</button>`}</span></div>`).join('')}`;
-  $('#cp').onclick = () => { navigator.clipboard.writeText(link); toast('Invite link copied'); };
-  $('#rc').onclick = async () => {
-    if (!confirm('Make a new invite link? The old link will stop working.')) return;
-    const code = [...crypto.getRandomValues(new Uint8Array(4))].map(b => b.toString(16).padStart(2, '0')).join('');
-    const { error } = await sb.from('agencies').update({ invite_code: code }).eq('id', S.agency.id);
-    if (error) toast(error.message); else route(); };
+  const base = `${location.origin}${location.pathname}`;
+  const staffLink = `${base}#/join/${S.ag.invite_code}`, brokerLink = `${base}#/partner/${S.ag.broker_code}`;
+  const owner = S.p.role === 'owner';
+  $('#main').innerHTML = `<h1>Team</h1><p class="sub">Staff, brokers and who owns which leads</p>
+    ${owner ? `<div class="g2"><div class="card"><h3>Invite staff</h3><p class="muted small" style="margin-top:0">Agents, managers, accounts. They set their own password.</p><input readonly value="${esc(staffLink)}"><button id="cs">Copy link</button></div>
+    <div class="card"><h3>Invite brokers (channel partners)</h3><p class="muted small" style="margin-top:0">Brokers see only the leads they register.</p><input readonly value="${esc(brokerLink)}"><button id="cb">Copy link</button></div></div>` : ''}
+    <h2>Members</h2>${S.team.map(t => `<div class="card"><div class="row"><span class="row l" style="gap:12px"><span class="avatar">${esc(t.full_name[0].toUpperCase())}</span>
+      <span><b>${esc(t.full_name)}</b> <span class="badge">${t.role}</span> ${t.active ? '' : '<span class="badge s-lost">Disabled</span>'}<br><span class="small muted">${counts[t.id] || 0} open leads - commission ${t.commission_pct}%</span></span></span>
+      ${t.id === S.user.id ? '<span class="small muted">You</span>' : owner && t.role !== 'owner' ? `<span class="row l">
+        <select data-role="${t.id}" style="width:auto;margin:0">${ROLES.map(r => `<option ${t.role === r ? 'selected' : ''}>${r}</option>`).join('')}</select>
+        <input data-com="${t.id}" type="number" step="0.1" value="${t.commission_pct}" title="Commission %" style="width:78px;margin:0">
+        <button class="ghost sm" data-tr="${t.id}">Transfer leads</button>
+        <button class="${t.active ? 'danger' : 'ghost'} sm" data-tog="${t.id}" data-to="${t.active ? 0 : 1}">${t.active ? 'Disable' : 'Enable'}</button></span>` : ''}</div></div>`).join('')}`;
+  if (owner){
+    $('#cs').onclick = () => { navigator.clipboard.writeText(staffLink); toast('Staff link copied'); };
+    $('#cb').onclick = () => { navigator.clipboard.writeText(brokerLink); toast('Broker link copied'); };
+  }
+  document.querySelectorAll('[data-role]').forEach(s => s.onchange = async () => {
+    const { error } = await sb.from('profiles').update({ role: s.value }).eq('id', s.dataset.role); toast(error ? error.message : 'Role updated'); });
+  document.querySelectorAll('[data-com]').forEach(s => s.onchange = async () => {
+    const { error } = await sb.from('profiles').update({ commission_pct: Number(s.value) || 0 }).eq('id', s.dataset.com); toast(error ? error.message : 'Commission updated'); });
   document.querySelectorAll('[data-tog]').forEach(b => b.onclick = async () => {
     const dis = b.dataset.to === '0';
-    if (dis && !confirm('Disable this agent? He will not be able to log in. Transfer his leads first.')) return;
+    if (dis && !confirm('Disable this person? They cannot log in. Transfer their leads first.')) return;
     const { error } = await sb.from('profiles').update({ active: !dis }).eq('id', b.dataset.tog);
     if (error) toast(error.message); else renderTeam(); });
   document.querySelectorAll('[data-tr]').forEach(b => b.onclick = () => {
     const from = b.dataset.tr;
-    const m = modal(`<h3>Transfer all leads from ${esc(agentName(from))}</h3><label>Give them to</label>
-      <select id="tt">${S.team.filter(t => t.id !== from && t.active).map(t => `<option value="${t.id}">${esc(t.full_name)}</option>`).join('')}</select>
+    const m = modal(`<h3>Transfer all open leads from ${esc(nameOf(from))}</h3><label>Give them to</label>
+      <select id="tt">${S.team.filter(t => t.id !== from && t.active && ['agent','manager','owner'].includes(t.role)).map(t => `<option value="${t.id}">${esc(t.full_name)}</option>`).join('')}</select>
       <div class="row"><button id="tgo">Transfer</button><button class="ghost" id="tx">Cancel</button></div>`);
     $('#tx').onclick = () => m.close();
     $('#tgo').onclick = async () => {
@@ -769,88 +777,85 @@ async function renderTeam(){
 /* ---------- reports ---------- */
 async function renderReports(){
   shell('reports');
-  const [{ data: L }, { data: B }, { data: I }] = await Promise.all([sb.from('leads').select('*'), sb.from('bookings').select('*'), sb.from('installments').select('*')]);
-  const leads = L || [], bks = B || [], ins = I || [];
-  const live = leads.filter(l => l.stage !== 'lost'), total = live.length || 1;
+  const [L, B, A] = await Promise.all([sb.from('leads').select('*'), sb.from('bookings').select('*').neq('status','cancelled'),
+    sb.from('audit_log').select('*').order('created_at', { ascending: false }).limit(40)]);
+  const leads = L.data || [], bks = B.data || [], audit = A.data || [];
+  const total = leads.filter(l => l.stage !== 'lost').length || 1;
   const funnel = STAGES.filter(s => s[0] !== 'lost').map(([k,t]) => { const c = leads.filter(l => l.stage === k).length;
     return `<div style="margin-bottom:11px"><div class="row small"><span>${t}</span><b>${c}</b></div><div class="bar"><i style="width:${Math.round(c / total * 100)}%"></i></div></div>`; }).join('');
-  const srcs = [...new Set(leads.map(l => l.source || 'Other'))].map(s => { const ls = leads.filter(l => (l.source || 'Other') === s), bk = ls.filter(l => l.stage === 'booked').length;
-    return `<tr><td>${esc(s)}</td><td>${ls.length}</td><td>${bk}</td><td>${ls.length ? Math.round(bk / ls.length * 100) : 0}%</td></tr>`; }).join('');
-  const agents = S.team.map(t => {
+  const srcs = [...new Set(leads.map(l => l.source))].map(s => { const ls = leads.filter(l => l.source === s), b = ls.filter(l => l.stage === 'booked').length;
+    return `<tr><td>${esc(s)}</td><td>${ls.length}</td><td>${b}</td><td>${ls.length ? Math.round(b / ls.length * 100) : 0}%</td></tr>`; }).join('');
+  const agents = S.team.filter(t => ['agent','manager','owner'].includes(t.role)).map(t => {
     const ls = leads.filter(l => l.agent_id === t.id), bs = bks.filter(b => b.agent_id === t.id);
     const times = ls.filter(l => l.first_contact_at).map(l => (new Date(l.first_contact_at) - new Date(l.created_at)) / 60000);
-    const avg = times.length ? Math.round(times.reduce((a,b) => a + b, 0) / times.length) : null;
-    const sales = bs.reduce((s,b) => s + Number(b.price || 0), 0), comm = bs.reduce((s,b) => s + Number(b.price || 0) * Number(b.commission_pct || 0) / 100, 0);
-    return `<tr><td>${esc(t.full_name)}</td><td>${ls.length}</td><td>${bs.length}</td><td>${avg === null ? '-' : avg < 60 ? avg + 'm' : Math.round(avg / 60) + 'h'}</td><td>${money(sales)}</td><td>${money(comm)}</td></tr>`; }).join('');
-  const months = [];
-  for (let i = 5; i >= 0; i--){ const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - i); const k = ymd(d).slice(0, 7);
-    months.push([k.slice(5) + '/' + k.slice(2, 4), sumAmt(ins.filter(x => x.paid && (x.paid_on || '').startsWith(k)))]); }
-  const mx = Math.max(1, ...months.map(m => m[1]));
+    const avg = times.length ? Math.round(times.reduce((a, b) => a + b, 0) / times.length) : null;
+    const slow = ls.filter(l => !l.first_contact_at && (Date.now() - new Date(l.created_at)) > 300000).length;
+    return `<tr><td>${esc(t.full_name)}</td><td>${ls.length}</td><td>${bs.length}</td><td>${avg === null ? '-' : avg < 60 ? avg + 'm' : Math.round(avg / 60) + 'h'}</td><td class="${slow ? 'red' : ''}">${slow}</td><td>${money(sum(bs, 'price'))}</td></tr>`; }).join('');
+  const brokers = S.team.filter(t => t.role === 'broker').map(t => { const ls = leads.filter(l => l.partner_id === t.id), bs = bks.filter(b => b.partner_id === t.id);
+    return `<tr><td>${esc(t.full_name)}</td><td>${ls.length}</td><td>${bs.length}</td><td>${money(sum(bs, 'price'))}</td></tr>`; }).join('');
   const lost = {}; leads.filter(l => l.stage === 'lost' && l.lost_reason).forEach(l => { const k = l.lost_reason.toLowerCase(); lost[k] = (lost[k] || 0) + 1; });
-  const due = bks.filter(b => !b.commission_paid && Number(b.commission_pct) > 0);
-  const lmap = Object.fromEntries(leads.map(l => [l.id, l]));
-  $('#main').innerHTML = `<h1>Reports</h1><p class="sub">Where your leads come from, who closes, and where money is</p>
-    <div class="g2"><div class="card"><h3>Pipeline</h3>${funnel}<p class="small muted" style="margin:0">Lost: ${leads.filter(l => l.stage === 'lost').length}</p></div>
-      <div class="card"><h3>Money collected (6 months)</h3>${months.map(([k,v]) => `<div style="margin-bottom:9px"><div class="row small"><span>${k}</span><b>${money(v)}</b></div><div class="bar"><i style="width:${Math.round(v / mx * 100)}%"></i></div></div>`).join('')}</div></div>
-    <div class="card" style="overflow:auto"><h3>Agent performance</h3><table><tr><th>Agent</th><th>Leads</th><th>Bookings</th><th>Avg first contact</th><th>Sales</th><th>Commission</th></tr>${agents}</table></div>
+  $('#main').innerHTML = `<h1>Reports</h1><p class="sub">Speed, source, who closes and who brings business</p>
+    <div class="g2"><div class="card"><h3>Pipeline</h3>${funnel}</div>
+      <div class="card"><h3>Why leads are lost</h3>${Object.entries(lost).sort((a,b) => b[1] - a[1]).slice(0, 8).map(([k,v]) => `<div class="row small" style="padding:6px 0"><span>${esc(k)}</span><b>${v}</b></div>`).join('') || '<p class="muted small" style="margin:0">No reasons recorded yet.</p>'}</div></div>
+    <div class="card" style="overflow:auto"><h3>Agent performance</h3><table><tr><th>Agent</th><th>Leads</th><th>Bookings</th><th>Avg first contact</th><th>Waiting over 5 min</th><th>Sales</th></tr>${agents}</table></div>
+    <div class="card" style="overflow:auto"><h3>Broker performance</h3><table><tr><th>Broker</th><th>Leads</th><th>Bookings</th><th>Sales</th></tr>${brokers || '<tr><td class="muted">No brokers yet</td></tr>'}</table></div>
     <div class="card" style="overflow:auto"><h3>Which source brings buyers</h3><table><tr><th>Source</th><th>Leads</th><th>Booked</th><th>Rate</th></tr>${srcs}</table></div>
-    <div class="g2"><div class="card"><h3>Why leads are lost</h3>${Object.entries(lost).sort((a,b) => b[1] - a[1]).slice(0, 8).map(([k,v]) => `<div class="row small" style="padding:6px 0"><span>${esc(k)}</span><b>${v}</b></div>`).join('') || '<p class="muted small" style="margin:0">No lost leads with a reason yet.</p>'}</div>
-      <div class="card"><h3>Commission to pay</h3>${due.map(b => `<div class="row small" style="padding:7px 0;border-bottom:1px solid var(--line)"><span><b>${esc(agentName(b.agent_id))}</b> - ${esc((lmap[b.lead_id] || {}).name || '')}<br><span class="muted">${money(b.price * b.commission_pct / 100)}</span></span><button class="sm" data-cp="${b.id}">Mark paid</button></div>`).join('') || '<p class="muted small" style="margin:0">Nothing pending.</p>'}</div></div>`;
-  document.querySelectorAll('[data-cp]').forEach(b => b.onclick = async () => {
-    const { error } = await sb.from('bookings').update({ commission_paid: true }).eq('id', b.dataset.cp);
-    if (error) toast(error.message); else renderReports(); });
+    <div class="card"><h3>Security log (calls, bookings, new leads)</h3>${audit.map(a => `<div class="row small" style="padding:6px 0;border-bottom:1px solid var(--line)"><span><b>${esc(nameOf(a.actor_id))}</b> - ${esc(a.action)}</span><span class="muted">${fdt(a.created_at)}</span></div>`).join('') || '<p class="muted small" style="margin:0">Nothing yet.</p>'}</div>`;
 }
 
 /* ---------- settings ---------- */
 function renderSettings(){
   shell('settings');
-  const link = `${location.origin}${location.pathname}#/form/${S.agency.form_code}`;
-  $('#main').innerHTML = `<h1>Settings</h1><p class="sub">Agency, website form and data</p>
-    <div class="card"><h3>Agency name</h3><input id="an" value="${esc(S.agency.name)}"><button id="ans">Save</button></div>
-    <div class="card"><h3>Website enquiry form</h3><p class="muted small" style="margin-top:0">Put this link on your website, Facebook page or WhatsApp. New enquiries arrive as hot leads for you to assign.</p>
-      <input readonly value="${esc(link)}"><button class="ghost" id="cl">Copy link</button></div>
-    <div class="card"><h3>Your data</h3><p class="muted small" style="margin-top:0">Your data is yours. Download a backup any time.</p>
-      <div class="row l"><button class="ghost" id="dl">Download leads</button><button class="ghost" id="dp">Download properties</button></div></div>
+  const link = `${location.origin}${location.pathname}#/form/${S.ag.form_code}`;
+  $('#main').innerHTML = `<h1>Settings</h1><p class="sub">Company, protection rules and website form</p>
+    <div class="card"><h3>Company name</h3><input id="an" value="${esc(S.ag.name)}"><button id="ans">Save</button></div>
+    <div class="card"><h3>Protection rules</h3>
+      <label>Broker lead protection (days)</label><input id="lk" type="number" value="${S.ag.lead_lock_days}">
+      <label>Calls an agent can make per day (anti data theft)</label><input id="cl" type="number" value="${S.ag.call_limit_per_day}">
+      <button id="rs">Save rules</button></div>
+    <div class="card"><h3>Website enquiry form</h3><p class="muted small" style="margin-top:0">Share this link on Facebook, WhatsApp or your website. Enquiries arrive as hot leads.</p>
+      <input readonly value="${esc(link)}"><button class="ghost" id="cf">Copy link</button></div>
     <div class="card"><h3>Your account</h3><button class="ghost" id="pw">Change password</button></div>`;
   $('#ans').onclick = async () => { const name = val('an').trim(); if (!name) return;
-    const { error } = await sb.from('agencies').update({ name }).eq('id', S.agency.id); if (error) toast(error.message); else { toast('Saved'); route(); } };
-  $('#cl').onclick = () => { navigator.clipboard.writeText(link); toast('Link copied'); };
-  $('#dl').onclick = async () => { const { data } = await sb.from('leads').select('*'); download('leads.csv', csvText([['name','phone','stage','priority','budget','looking_for','area','source','agent','next_follow_up','notes'],
-    ...(data || []).map(l => [l.name, showPhone(l.phone), stageLabel(l.stage), l.priority, l.budget, l.looking_for, l.area, l.source, agentName(l.agent_id), l.next_follow_up, l.notes])])); };
-  $('#dp').onclick = async () => { const { data } = await sb.from('properties').select('*'); download('properties.csv', csvText([PROP_HEAD, ...(data || []).map(p => [p.code, p.title, p.type, p.status, p.project, p.block, p.city, p.size, p.price, p.owner_phone, p.notes])])); };
+    const { error } = await sb.from('agencies').update({ name }).eq('id', S.ag.id); if (error) toast(error.message); else { toast('Saved'); route(); } };
+  $('#rs').onclick = async () => {
+    const { error } = await sb.from('agencies').update({ lead_lock_days: Math.max(1, Number(val('lk')) || 60), call_limit_per_day: Math.max(1, Number(val('cl')) || 60) }).eq('id', S.ag.id);
+    toast(error ? error.message : 'Saved'); };
+  $('#cf').onclick = () => { navigator.clipboard.writeText(link); toast('Link copied'); };
   $('#pw').onclick = async () => { const pw = prompt('New password (6+ characters):'); if (!pw) return; if (pw.length < 6) return toast('Too short');
     const { error } = await sb.auth.updateUser({ password: pw }); toast(error ? error.message : 'Password changed'); };
 }
 
-/* ---------- public pages (no login) ---------- */
+/* ---------- public pages ---------- */
 function renderPublicForm(code){
   $('#app').innerHTML = `<div class="center"><div class="card" id="pf"><h2 style="margin-top:0">Send your enquiry</h2>
     <p class="muted">Leave your details and our team will contact you soon.</p>
     <label>Your name</label><input id="p_name"><label>Phone (WhatsApp)</label><input id="p_phone" type="tel" placeholder="0300 1234567">
-    <label>Budget (PKR)</label><input id="p_budget" type="number"><label>Looking for</label><select id="p_look">${opts(PTYPES, 'Plot')}</select>
-    <label>Preferred area</label><input id="p_area"><label>Message</label><textarea id="p_msg" rows="3"></textarea>
-    <button id="p_go" style="width:100%;justify-content:center">Send enquiry</button></div></div>`;
+    <label>Budget (PKR)</label><input id="p_budget" type="number"><label>Looking for</label><select id="p_look">${opts(KINDS)}</select>
+    <label>Preferred area / project</label><input id="p_area"><label>Message</label><textarea id="p_msg" rows="3"></textarea>
+    <button id="p_go" class="big" style="width:100%;justify-content:center">Send enquiry</button></div></div>`;
   $('#p_go').onclick = async () => {
     const payload = { p_form_code: code, p_name: val('p_name').trim(), p_phone: val('p_phone'), p_budget: Number(val('p_budget')) || null,
-      p_looking_for: val('p_look'), p_area: val('p_area').trim(), p_msg: val('p_msg').trim() };
+      p_kind: val('p_look'), p_area: val('p_area').trim(), p_msg: val('p_msg').trim() };
     if (!payload.p_name || normPhone(payload.p_phone).length < 10) return toast('Name and a valid phone are needed');
     const { data, error } = await sb.rpc('public_submit_lead', payload);
-    if (error || data !== 'ok') return toast('This form link is not valid. Please contact the agency.');
+    if (error || data !== 'ok') return toast('This form link is not valid. Please contact the company.');
     $('#pf').innerHTML = '<h2 style="margin-top:0">Thank you</h2><p>We received your details and will be in touch soon.</p>';
   };
 }
 async function renderPlan(token){
   const { data: d } = await sb.rpc('public_plan', { p_token: token });
   if (!d){ $('#app').innerHTML = '<div class="center"><div class="card"><h2>Link not valid</h2><p class="muted">Please ask your agent for a new link.</p></div></div>'; return; }
-  const pct = d.price ? Math.min(100, Math.round(d.paid / d.price * 100)) : 0, t = today();
+  const pct = d.price ? Math.min(100, Math.round(d.paid / d.price * 100)) : 0;
   $('#app').innerHTML = `<div class="center"><div class="card"><p class="small muted" style="margin:0">${esc(d.agency)}</p>
-    <h2 style="margin:4px 0 2px">Assalam o Alaikum, ${esc(d.client)}</h2><p class="muted" style="margin-top:0">${esc(d.property || 'Your booking')} - payment plan</p>
-    <div class="grid" style="grid-template-columns:1fr 1fr 1fr"><div class="kpi"><span>Total</span><b style="font-size:18px">${money(d.price)}</b></div>
-      <div class="kpi"><span>Paid</span><b class="ok" style="font-size:18px">${money(d.paid)}</b></div><div class="kpi"><span>Balance</span><b style="font-size:18px">${money(d.price - d.paid)}</b></div></div>
+    <h2 style="margin:4px 0 2px">Assalam o Alaikum, ${esc(d.client)}</h2><p class="muted" style="margin-top:0">${esc(d.project || '')} ${esc(d.unit || '')} - payment plan</p>
+    <div class="grid" style="grid-template-columns:1fr 1fr 1fr"><div class="kpi"><span>Total</span><b style="font-size:17px">${money(d.price)}</b></div>
+      <div class="kpi"><span>Paid</span><b class="ok" style="font-size:17px">${money(d.paid)}</b></div><div class="kpi"><span>Balance</span><b style="font-size:17px">${money(d.price - d.paid)}</b></div></div>
     <div class="bar" style="margin-bottom:14px"><i style="width:${pct}%"></i></div>
-    <table><tr><th>Due</th><th>Amount</th><th>Status</th></tr>${d.installments.map(i => `<tr><td>${i.due}</td><td>${money(i.amount)}</td>
-      <td>${i.paid ? '<span class="badge s-booked">Paid</span>' : i.due < t ? '<span class="badge s-lost">Overdue</span>' : '<span class="badge">Upcoming</span>'}</td></tr>`).join('')}</table>
-    <p class="small muted">This page updates automatically when your agent records a payment.</p></div></div>`;
+    <table><tr><th>Due</th><th>Item</th><th>Amount</th><th>Status</th></tr>${d.installments.map(i => `<tr><td>${i.due}</td><td>${esc(i.label)}</td><td>${money(i.amount)}</td>
+      <td>${i.balance <= 0 ? '<span class="badge s-booked">Paid</span>' : i.paid > 0 ? '<span class="badge s-contacted">Part paid</span>' : i.due < today() ? '<span class="badge s-lost">Overdue</span>' : '<span class="badge">Upcoming</span>'}</td></tr>`).join('')}</table>
+    ${d.milestones.length ? `<h3 style="margin-top:18px">Construction updates</h3>${d.milestones.map(m => `<div class="small" style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${esc(m.title)}</b> ${m.pct != null ? '- ' + m.pct + '% complete' : ''}<br><span class="muted">${esc(m.note || '')}</span></div>`).join('')}` : ''}
+    <p class="small muted">This page updates automatically when a payment is recorded.</p></div></div>`;
 }
 
 route();
