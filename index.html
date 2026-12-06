@@ -292,16 +292,19 @@ function authHero(){
       <li>Ek unit ek hi client ko hold ya book ho sakta hai</li>
       <li>Receipt bante hi client ka hisaab khud theek ho jata hai</li></ul></div>`;
 }
-function renderAuth(msgText = '', mode = 'in'){
+async function renderAuth(msgText = '', mode = 'in'){
+  const { data: setup } = await sb.rpc('needs_setup');
+  const canCreate = !!setup;            // true only before the first owner exists
+  if (!canCreate) mode = 'in';
   $('#app').innerHTML = `<div class="hero">${authHero()}<div class="r"><div class="authbox">
-    <div class="tabs2"><button class="${mode === 'in' ? 'on' : ''}" id="t_in">Sign in</button><button class="${mode === 'up' ? 'on' : ''}" id="t_up">Create my company</button></div>
+    ${canCreate ? `<div class="tabs2"><button class="${mode === 'in' ? 'on' : ''}" id="t_in">Sign in</button><button class="${mode === 'up' ? 'on' : ''}" id="t_up">First-time setup</button></div>` : ''}
     ${msgText ? `<p class="red">${esc(msgText)}</p>` : ''}
     ${mode === 'up' ? `<label>Your name</label><input id="a_name" autocomplete="name"><label>Company name</label><input id="a_agency" placeholder="e.g. Awan Developers">` : ''}
     <label>Email</label><input id="a_em" type="email" autocomplete="email">
     <label>Password</label><input id="a_pw" type="password" autocomplete="${mode === 'up' ? 'new-password' : 'current-password'}" placeholder="6+ characters">
     <button id="a_go" class="big" style="width:100%;justify-content:center">${mode === 'up' ? 'Create my company' : 'Sign in'}</button>
     <p class="small muted">${mode === 'up' ? 'You become the owner. Add your team and brokers later with invite links.' : 'Agent or broker? Open the invite link your owner sent you.'}</p></div></div></div>`;
-  $('#t_in').onclick = () => renderAuth('', 'in'); $('#t_up').onclick = () => renderAuth('', 'up');
+  if ($('#t_in')){ $('#t_in').onclick = () => renderAuth('', 'in'); $('#t_up').onclick = () => renderAuth('', 'up'); }
   $('#a_go').onclick = async () => {
     const email = val('a_em').trim(), password = val('a_pw');
     if (!email || password.length < 6) return toast('Email and a password (6+ characters) are needed');
