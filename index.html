@@ -233,8 +233,8 @@ async function route(){
   const { data } = await sb.auth.getSession();
   if (!data.session) return renderAuth();
   S.user = data.session.user;
-  const { data: p } = await sb.from('profiles').select('*').eq('id', S.user.id).maybeSingle();
-  if (!p) return renderNoWorkspace();
+  const { data: p, error: pe } = await sb.from('profiles').select('*').eq('id', S.user.id).maybeSingle();
+  if (!p) return renderNoWorkspace(pe);
   if (!p.active){ await sb.auth.signOut(); return renderAuth('Your account is disabled. Please contact the owner.'); }
   S.p = p;
   const { data: a } = await sb.from('agencies').select('*').eq('id', p.agency_id).single();
@@ -338,8 +338,10 @@ async function renderJoin(code, kind){
     location.hash = ''; route();
   };
 }
-function renderNoWorkspace(){
+function renderNoWorkspace(err){
   $('#app').innerHTML = `<div class="center"><div class="card"><h2>No workspace yet</h2>
+    ${err ? `<p class="red small"><b>Database error:</b> ${esc(err.message || JSON.stringify(err))}</p>` : '<p class="small muted">No error from the database: the profile row was not visible to this login.</p>'}
+    <p class="small muted">Logged in as: ${esc((S.user && S.user.email) || '')}</p>
     <p class="muted">Your login works but it is not linked to a company. Use the invite link your owner sent, or create a new company from the sign-up page.</p>
     <button id="x">Sign out</button></div></div>`;
   $('#x').onclick = () => sb.auth.signOut().then(() => { location.hash = ''; route(); });
