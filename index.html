@@ -1,5 +1,3 @@
-const SUPABASE_URL = 'https://qprluxidaautmcykkwwv.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_kVbFvorBAO6Is_vF8X9OMQ_YfRG9Qvq';
 <!doctype html>
 <html lang="en">
 <head>
@@ -123,12 +121,12 @@ th{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.04
 <div id="app"><div class="pad muted">Loading...</div></div>
 
 <script>
-/* ===================== SETUP (only these 2 lines) ===================== */
-const SUPABASE_URL = 'https://qprluxidaautmcykkwwv.supabase.co/rest/v1/';   // like https://abcd1234.supabase.co
-const SUPABASE_KEY = 'sb_publishable_kVbFvorBAO6Is_vF8X9OMQ_YfRG9Qvq'; // starts with sb_publishable_
-/* ====================================================================== */
+/* ===================== SETUP ===================== */
+const SUPABASE_URL = 'https://qprluxidaautmcykkwwv.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_kVbFvorBAO6Is_vF8X9OMQ_YfRG9Qvq';
+/* ================================================= */
 
-const CFG_BAD = SUPABASE_URL.startsWith('https://qprluxidaautmcykkwwv.supabase.co/rest/v1/') || SUPABASE_KEY.startsWith('sb_publishable_kVbFvorBAO6Is_vF8X9OMQ_YfRG9Qvq');
+const CFG_BAD = !SUPABASE_URL || !SUPABASE_KEY || SUPABASE_URL.startsWith('PASTE') || SUPABASE_KEY.startsWith('PASTE');
 const sb = supabase.createClient(SUPABASE_URL.replace(/\/rest\/v1\/?$/, '').replace(/\/$/, ''), SUPABASE_KEY);
 const S = { user: null, profile: null, agency: null, team: [] };
 const STAGES = [['new','New'],['contacted','Contacted'],['visit','Site visit'],['negotiation','Negotiation'],['booked','Booked'],['lost','Lost']];
