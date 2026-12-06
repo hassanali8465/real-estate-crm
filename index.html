@@ -122,11 +122,11 @@ th{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.04
 
 <script>
 /* ===================== SETUP (only these 2 lines) ===================== */
-const SUPABASE_URL = 'PASTE_YOUR_SUPABASE_URL_HERE';   // like https://abcd1234.supabase.co
-const SUPABASE_KEY = 'PASTE_YOUR_PUBLISHABLE_KEY_HERE'; // starts with sb_publishable_
+const SUPABASE_URL = 'https://qprluxidaautmcykkwwv.supabase.co/rest/v1/';   // like https://abcd1234.supabase.co
+const SUPABASE_KEY = 'sb_publishable_kVbFvorBAO6Is_vF8X9OMQ_YfRG9Qvq'; // starts with sb_publishable_
 /* ====================================================================== */
 
-const CFG_BAD = SUPABASE_URL.startsWith('PASTE') || SUPABASE_KEY.startsWith('PASTE');
+const CFG_BAD = SUPABASE_URL.startsWith('https://qprluxidaautmcykkwwv.supabase.co/rest/v1/') || SUPABASE_KEY.startsWith('sb_publishable_kVbFvorBAO6Is_vF8X9OMQ_YfRG9Qvq');
 const sb = supabase.createClient(SUPABASE_URL.replace(/\/rest\/v1\/?$/, '').replace(/\/$/, ''), SUPABASE_KEY);
 const S = { user: null, profile: null, agency: null, team: [] };
 const STAGES = [['new','New'],['contacted','Contacted'],['visit','Site visit'],['negotiation','Negotiation'],['booked','Booked'],['lost','Lost']];
