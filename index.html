@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e6b57">
+<title>Maskan CRM</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<style>
+:root{--g:#0e6b57;--bg:#f5f4ef;--card:#fff;--ink:#17201d;--mut:#6b7470;--line:#e4e2da;--red:#b3261e;--amb:#a8730c}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.layout{display:flex;min-height:100vh}
+.side{width:210px;background:#fff;border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:4px}
+.brand{font-weight:800;font-size:17px;color:var(--g);margin:0 0 12px 6px}
+.side a{padding:10px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600}
+.side a.on,.side a:hover{background:#e7f1ed;color:var(--g)}
+.who{margin-top:auto;font-size:12px;color:var(--mut);padding:0 6px 8px}
+main{flex:1;padding:20px;min-width:0}
+h1{margin:0 0 14px;font-size:24px}
+h2{font-size:18px;margin:18px 0 10px}
+h3{margin:0 0 10px;font-size:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-bottom:14px}
+.grid2{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.stat b{font-size:26px;display:block;margin-top:4px}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.muted{color:var(--mut)}
+.small{font-size:12px}
+.red{color:var(--red)}
+.cols{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+a.lead{display:block;color:inherit;text-decoration:none}
+a.lead.due{border-color:var(--red)}
+button,.btn{background:var(--g);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;font-size:14px;text-decoration:none;display:inline-block;font-family:inherit}
+button.ghost,.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.wa,button.wa{background:#25d366;color:#fff}
+button.sm,.btn.sm{padding:6px 10px;font-size:12px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;margin:4px 0 10px}
+label{display:block;font-size:13px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:12px;color:var(--mut);text-transform:uppercase}
+.badge{font-size:12px;padding:3px 9px;border-radius:99px;background:#eef0ec;font-weight:700;white-space:nowrap}
+.s-new{background:#e6ecff}.s-contacted{background:#fff3d6}.s-visit{background:#e0f2f7}
+.s-negotiation{background:#f3e5ff}.s-booked{background:#dcf5e5}.s-lost{background:#fde5e3}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{background:#fff;border:1px solid var(--line);color:var(--ink);padding:6px 12px;border-radius:99px;font-size:13px}
+.chip.on{background:var(--g);color:#fff;border-color:var(--g)}
+.bar{height:10px;background:#eee;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g)}
+.auth{max-width:380px;margin:60px auto}
+.modalbg{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;padding:14px;z-index:9}
+.modal{background:#fff;border-radius:16px;padding:18px;width:min(560px,100%);max-height:92vh;overflow:auto}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#17201d;color:#fff;padding:10px 16px;border-radius:10px;z-index:99;max-width:90%}
+@media (max-width:800px){
+  .layout{flex-direction:column}
+  .side{width:100%;flex-direction:row;overflow-x:auto;align-items:center;position:sticky;top:0;z-index:5;padding:8px}
+  .brand{margin:0 8px 0 0;white-space:nowrap}
+  .side a{white-space:nowrap;padding:8px 10px}
+  .who{display:none}
+  main{padding:14px}
+  .grid2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="app">Loading...</div>
+
+<script>
+/* ============ 1. SETUP: paste your own values here ============ */
+const SUPABASE_URL = 'https://txaoehrpcnahholzruih.supabase.co/rest/v1/';
+const SUPABASE_KEY = 'sb_publishable_ALM-ysETCnsuuE9PCuT6_Q_Btl047-_';
+/* ============================================================== */
+
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const S = { user: null, profile: null, agency: null, team: [] };
+const NIL = '00000000-0000-0000-0000-000000000000';
+const STAGES = [['new','New'],['contacted','Contacted'],['visit','Site visit'],['negotiation','Negotiation'],['booked','Booked'],['lost','Lost']];
+const PTYPES = ['Plot','House','Flat','Shop','Commercial'];
+const PSTAT = ['Available','Reserved','Booked','Sold'];
+const SOURCES = ['Website form','Walk-in','Facebook','Referral','Phone','Other'];
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const val = id => document.getElementById(id).value;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => 'PKR ' + Number(n || 0).toLocaleString('en-PK');
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today = () => ymd(new Date());
+const addDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(d); };
+const addMonths = (s, i) => { const [y,m,dd] = s.split('-').map(Number); return ymd(new Date(y, m - 1 + i, dd)); };
+const waLink = p => { let d = String(p || '').replace(/\D/g,''); if (d.startsWith('0')) d = '92' + d.slice(1); return 'https://wa.me/' + d; };
+const stageLabel = k => (STAGES.find(s => s[0] === k) || [k, k])[1];
+const opts = (list, sel) => list.map(o => `<option ${o === sel ? 'selected' : ''}>${esc(o)}</option>`).join('');
+const agentName = id => (S.team.find(t => t.id === id) || {}).full_name || '-';
+function toast(msg){ const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2800); }
+function modal(html){
+  const bg = document.createElement('div'); bg.className = 'modalbg';
+  bg.innerHTML = `<div class="modal">${html}</div>`;
+  bg.onclick = e => { if (e.target === bg) bg.remove(); };
+  document.body.appendChild(bg);
+  return { close: () => bg.remove() };
+}
+async function loadTeam(){ const { data } = await sb.from('profiles').select('id,full_name,role,active').order('full_name'); S.team = data || []; }
+async function upd(id, patch){
+  const { error } = await sb.from('leads').update({ ...patch, updated_at: new Date().toISOString() }).eq('id', id);
+  if (error) { toast(error.message); return false; }
+  return true;
+}
+async function logAct(leadId, kind, note){
+  await sb.from('activities').insert({ agency_id: S.profile.agency_id, lead_id: leadId, agent_id: S.user.id, kind, note });
+}
+function csvText(rows){
+  return rows.map(r => r.map(c => { const s = String(c ?? ''); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s; }).join(',')).join('\r\n');
+}
+function download(name, text){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + text], { type: 'text/csv;charset=utf-8' }));
+  a.download = name; a.click();
+}
+function parseCSV(text){
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++){
+    const c = text[i], n = text[i+1];
+    if (q){ if (c === '"' && n === '"'){ cell += '"'; i++; } else if (c === '"') q = false; else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === ','){ row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r'){ if (c === '\r' && n === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += c;
+  }
+  if (cell || row.length){ row.push(cell); rows.push(row); }
+  return rows.filter(r => r.some(x => x.trim() !== ''));
+}
+
+/* ---------- router ---------- */
+async function route(){
+  const parts = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
+  if (parts[0] === 'form') return renderPublicForm(parts[1] || '');
+  if (SUPABASE_URL.startsWith('PASTE')) return $('#app').innerHTML = '<div class="card">Setup needed: paste your Supabase URL and key at the top of index.html.</div>';
+  const { data } = await sb.auth.getSession();
+  if (!data.session) return renderLogin();
+  S.user = data.session.user;
+  const { data: p } = await sb.from('profiles').select('*').eq('id', S.user.id).maybeSingle();
+  if (!p) return renderOnboarding();
+  if (!p.active){ await sb.auth.signOut(); return renderLogin('Your account is disabled. Ask the owner.'); }
+  S.profile = p;
+  const { data: a } = await sb.from('agencies').select('*').eq('id', p.agency_id).single();
+  S.agency = a;
+  await loadTeam();
+  const isOwner = p.role === 'owner';
+  const pages = {
+    dashboard: () => renderDashboard(),
+    leads: () => renderLeads(),
+    lead: () => renderLead(parts[1]),
+    properties: () => renderProperties(),
+    bookings: () => renderBookings(),
+    team: () => isOwner ? renderTeam() : renderDashboard(),
+    reports: () => isOwner ? renderReports() : renderDashboard(),
+    settings: () => isOwner ? renderSettings() : renderDashboard()
+  };
+  (pages[parts[0]] || pages.dashboard)();
+}
+window.addEventListener('hashchange', route);
+
+function shell(active){
+  const owner = S.profile.role === 'owner';
+  const items = [['dashboard','Today'],['leads','Leads'],['properties','Properties'],['bookings','Bookings'],
+    ...(owner ? [['reports','Reports'],['team','Team'],['settings','Settings']] : [])];
+  $('#app').innerHTML = `<div class="layout">
+    <aside class="side">
+      <div class="brand">${esc(S.agency.name)}</div>
+      ${items.map(([k,t]) => `<a href="#/${k}" class="${active === k ? 'on' : ''}">${t}</a>`).join('')}
+      <div class="who">${esc(S.profile.full_name)} - ${S.profile.role}</div>
+      <button class="ghost sm" id="signout">Sign out</button>
+    </aside>
+    <main id="main"></main></div>`;
+  $('#signout').onclick = () => sb.auth.signOut().then(() => { location.hash = ''; route(); });
+}
+
+/* ---------- auth & onboarding ---------- */
+function renderLogin(msg = '', signup = false){
+  $('#app').innerHTML = `<div class="card auth"><h2>Maskan CRM</h2>
+    <p class="muted">${signup ? 'Create your account' : 'Sign in to continue'}</p>
+    ${msg ? `<p class="red">${esc(msg)}</p>` : ''}
+    <label>Email</label><input id="l_em" type="email" autocomplete="email">
+    <label>Password</label><input id="l_pw" type="password" autocomplete="${signup ? 'new-password' : 'current-password'}">
+    <button id="l_go" style="width:100%">${signup ? 'Create account' : 'Sign in'}</button>
+    <p><button class="ghost" id="l_sw" style="width:100%">${signup ? 'I already have an account' : 'New here? Create account'}</button></p></div>`;
+  $('#l_sw').onclick = () => renderLogin('', !signup);
+  $('#l_go').onclick = async () => {
+    const email = val('l_em').trim(), password = val('l_pw');
+    if (!email || password.length < 6) return toast('Email and a password (6+ characters) are needed');
+    if (signup){
+      const { data, error } = await sb.auth.signUp({ email, password });
+      if (error) return toast(error.message);
+      if (!data.session) return toast('Check your email to confirm, then sign in.');
+    } else {
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) return toast(error.message);
+    }
+    route();
+  };
+}
+
+function renderOnboarding(){
+  $('#app').innerHTML = `<div class="grid" style="max-width:820px;margin:30px auto">
+    <div class="card"><h2>Start your agency</h2><p class="muted">You become the owner. You see everything.</p>
+      <label>Agency name</label><input id="o_ag" placeholder="e.g. The Box Zilla">
+      <label>Your name</label><input id="o_on">
+      <button id="o_create">Create agency</button></div>
+    <div class="card"><h2>Join an agency</h2><p class="muted">Ask your owner for the invite code.</p>
+      <label>Your name</label><input id="o_nm">
+      <label>Invite code</label><input id="o_code">
+      <button id="o_join">Join</button></div>
+    <div style="grid-column:1/-1"><button class="ghost" id="o_out">Sign out</button></div></div>`;
+  $('#o_create').onclick = async () => {
+    const ag = val('o_ag').trim(), nm = val('o_on').trim();
+    if (!ag || !nm) return toast('Agency and your name are needed');
+    const { error } = await sb.rpc('create_agency', { p_agency: ag, p_name: nm });
+    if (error) return toast(error.message);
+    route();
+  };
+  $('#o_join').onclick = async () => {
+    const nm = val('o_nm').trim(), code = val('o_code').trim();
+    if (!nm || !code) return toast('Your name and the code are needed');
+    const { data, error } = await sb.rpc('join_agency', { p_code: code, p_name: nm });
+    if (error) return toast(error.message);
+    if (!data) return toast('Invite code is not valid');
+    route();
+  };
+  $('#o_out').onclick = () => sb.auth.signOut().then(() => route());
+}
+
+/* ---------- dashboard ---------- */
+const callRow = l => `<div class="card row">
+  <div><a href="#/lead/${l.id}"><b>${esc(l.name)}</b></a> <span class="badge s-${l.stage}">${stageLabel(l.stage)}</span>
+    <div class="small muted">${esc(l.area || '')} ${esc(l.looking_for || '')} - ${esc(l.phone)}</div></div>
+  <div class="row"><a class="btn ghost sm" href="tel:${esc(l.phone)}">Call</a>
+    <a class="btn wa sm" target="_blank" href="${waLink(l.phone)}">WhatsApp</a></div></div>`;
+
+async function renderDashboard(){
+  shell('dashboard');
+  const t = today(), week = addDays(7);
+  const [ld, ins] = await Promise.all([
+    sb.from('leads').select('*').not('stage','in','(booked,lost)').order('next_follow_up', { ascending: true, nullsFirst: false }),
+    sb.from('installments').select('*').eq('paid', false).lte('due_date', week).order('due_date')
+  ]);
+  const L = ld.data || [], I = ins.data || [];
+  const due = L.filter(l => l.next_follow_up && l.next_follow_up <= t);
+  const visits = L.filter(l => l.site_visit_at && l.site_visit_at.slice(0,10) === t);
+  const overdue = I.filter(i => i.due_date < t), soon = I.filter(i => i.due_date >= t);
+  const sum = a => a.reduce((s,x) => s + Number(x.amount || 0), 0);
+  $('#main').innerHTML = `<div class="row"><h1>Today - ${t}</h1><button id="nl">+ New lead</button></div>
+    <div class="grid">
+      <div class="card stat"><span class="muted">Follow-ups due</span><b>${due.length}</b></div>
+      <div class="card stat"><span class="muted">Site visits today</span><b>${visits.length}</b></div>
+      <div class="card stat"><span class="muted">Open leads</span><b>${L.length}</b></div>
+      <div class="card stat"><span class="muted">Overdue installments</span><b class="red">${overdue.length}</b><span class="small muted">${money(sum(overdue))}</span></div>
+      <div class="card stat"><span class="muted">Due in 7 days</span><b>${soon.length}</b><span class="small muted">${money(sum(soon))}</span></div>
+    </div>
+    <h2>Call list</h2>
+    ${due.map(callRow).join('') || '<p class="card muted">No follow-ups due. Nice work.</p>'}
+    <h2>Site visits today</h2>
+    ${visits.map(callRow).join('') || '<p class="card muted">No visits today.</p>'}`;
+  $('#nl').onclick = () => leadForm(null);
+}
+
+/* ---------- leads ---------- */
+let leadStage = 'all';
+const leadCard = l => {
+  const late = l.next_follow_up && l.next_follow_up < today() && !['booked','lost'].includes(l.stage);
+  const search = (l.name + ' ' + l.phone + ' ' + (l.area || '')).toLowerCase();
+  return `<a class="card lead ${late ? 'due' : ''}" href="#/lead/${l.id}" data-s="${esc(search)}">
+    <div class="row"><b>${esc(l.name)}</b><span class="badge s-${l.stage}">${stageLabel(l.stage)}</span></div>
+    <div class="muted small">${esc(l.looking_for || '')} ${l.area ? '- ' + esc(l.area) : ''} ${l.budget ? '- ' + money(l.budget) : ''}</div>
+    <div class="row small muted"><span>${esc(agentName(l.agent_id))}</span><span>${l.next_follow_up ? (late ? 'Overdue ' : 'Follow-up ') + l.next_follow_up : ''}</span></div>
+  </a>`;
+};
+
+async function renderLeads(){
+  shell('leads');
+  const { data } = await sb.from('leads').select('*').order('updated_at', { ascending: false });
+  const all = data || [];
+  const L = all.filter(l => leadStage === 'all' || l.stage === leadStage);
+  $('#main').innerHTML = `<div class="row"><h1>Leads (${all.length})</h1>
+      <div class="row"><button id="nl">+ New lead</button><button class="ghost" id="ex">Export CSV</button></div></div>
+    <input id="q" placeholder="Search name, phone or area">
+    <div class="chips">${[['all','All'], ...STAGES].map(([k,t]) => `<button class="chip ${leadStage === k ? 'on' : ''}" data-s="${k}">${t}</button>`).join('')}</div>
+    <div class="cols">${L.map(leadCard).join('') || '<p class="muted">No leads here yet.</p>'}</div>`;
+  document.querySelectorAll('.chip').forEach(b => b.onclick = () => { leadStage = b.dataset.s; renderLeads(); });
+  $('#nl').onclick = () => leadForm(null);
+  $('#q').oninput = e => { const q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll('a.lead').forEach(a => a.style.display = a.dataset.s.includes(q) ? '' : 'none'); };
+  $('#ex').onclick = () => download('leads.csv', csvText([
+    ['name','phone','stage','budget','looking_for','area','source','agent','next_follow_up','notes'],
+    ...all.map(l => [l.name, l.phone, stageLabel(l.stage), l.budget, l.looking_for, l.area, l.source, agentName(l.agent_id), l.next_follow_up, l.notes])
+  ]));
+}
+
+async function leadForm(lead){
+  await loadTeam();
+  const v = lead || {};
+  const isOwner = S.profile.role === 'owner';
+  const agentOpts = isOwner
+    ? S.team.map(t => `<option value="${t.id}" ${(v.agent_id || S.user.id) === t.id ? 'selected' : ''}>${esc(t.full_name)}</option>`).join('')
+    : `<option value="${S.user.id}">${esc(S.profile.full_name)}</option>`;
+  const m = modal(`<h3>${lead ? 'Edit lead' : 'New lead'}</h3>
+    <label>Name</label><input id="f_name" value="${esc(v.name)}">
+    <label>Phone (WhatsApp)</label><input id="f_phone" value="${esc(v.phone)}">
+    <div class="grid2">
+      <div><label>Budget (PKR)</label><input id="f_budget" type="number" value="${v.budget || ''}"></div>
+      <div><label>Looking for</label><select id="f_look">${opts(PTYPES, v.looking_for)}</select></div>
+      <div><label>Area / society</label><input id="f_area" value="${esc(v.area)}"></div>
+      <div><label>Source</label><select id="f_src">${opts(SOURCES, v.source || 'Walk-in')}</select></div>
+      <div><label>Agent</label><select id="f_agent">${agentOpts}</select></div>
+      <div><label>Next follow-up</label><input id="f_fu" type="date" value="${v.next_follow_up || ''}"></div>
+    </div>
+    <label>Notes</label><textarea id="f_notes" rows="3">${esc(v.notes)}</textarea>
+    <div class="row"><button id="f_save">Save</button><button class="ghost" id="f_cancel">Cancel</button></div>`);
+  $('#f_cancel').onclick = () => m.close();
+  $('#f_save').onclick = async () => {
+    const name = val('f_name').trim(), phone = val('f_phone').replace(/\D/g,'');
+    if (!name || phone.length < 7) return toast('Name and a valid phone are needed');
+    let q = sb.from('leads').select('id,name').eq('phone', phone);
+    if (lead) q = q.neq('id', lead.id);
+    const { data: dups } = await q.limit(1);
+    if (dups && dups.length && !confirm(`This phone is already saved for ${dups[0].name}. Save anyway?`)) return;
+    const row = { name, phone, budget: Number(val('f_budget')) || null, looking_for: val('f_look'), area: val('f_area').trim(),
+      source: val('f_src'), agent_id: val('f_agent') || null, next_follow_up: val('f_fu') || null, notes: val('f_notes'),
+      updated_at: new Date().toISOString() };
+    const r = lead
+      ? await sb.from('leads').update(row).eq('id', lead.id)
+      : await sb.from('leads').insert({ ...row, agency_id: S.profile.agency_id, stage: 'new' });
+    if (r.error) return toast(r.error.message);
+    m.close(); toast('Saved'); route();
+  };
+}
+
+/* ---------- lead detail ---------- */
+async function renderLead(id){
+  shell('leads');
+  const [{ data: l }, { data: props }, { data: acts }, { data: bks }] = await Promise.all([
+    sb.from('leads').select('*').eq('id', id).maybeSingle(),
+    sb.from('properties').select('*').order('title'),
+    sb.from('activities').select('*').eq('lead_id', id).order('created_at', { ascending: false }),
+    sb.from('bookings').select('*').eq('lead_id', id)
+  ]);
+  if (!l){ $('#main').innerHTML = '<p class="muted">Lead not found, or it is not assigned to you.</p>'; return; }
+  const P = props || [];
+  const prop = P.find(p => p.id === l.property_id);
+  const bk = (bks || [])[0];
+  const { data: insData } = bk ? await sb.from('installments').select('*').eq('booking_id', bk.id).order('due_date') : { data: [] };
+  const avail = P.filter(p => p.status === 'Available' || p.id === l.property_id);
+
+  $('#main').innerHTML = `
+    <div class="row"><div><h1>${esc(l.name)}</h1>
+        <span class="badge s-${l.stage}">${stageLabel(l.stage)}</span>
+        <span class="small muted"> Agent: ${esc(agentName(l.agent_id))} - ${esc(l.phone)}</span></div>
+      <div class="row"><a class="btn ghost" href="tel:${esc(l.phone)}">Call</a>
+        <a class="btn wa" target="_blank" href="${waLink(l.phone)}">WhatsApp</a>
+        <button class="ghost" id="ed">Edit</button></div></div>
+
+    <div class="card"><h3>Stage</h3>
+      <div class="chips">${STAGES.map(([k,t]) => `<button class="chip ${l.stage === k ? 'on' : ''}" data-st="${k}">${t}</button>`).join('')}</div>
+      <h3>Next follow-up</h3>
+      <div class="chips">
+        <button class="chip" data-fu="1">Tomorrow</button><button class="chip" data-fu="3">In 3 days</button>
+        <button class="chip" data-fu="7">Next week</button><button class="chip" data-fu="0">Clear</button></div>
+      <div class="row"><input type="date" id="fudate" value="${l.next_follow_up || ''}" style="max-width:220px">
+        <button class="sm" id="fusave">Set date</button></div>
+      <p class="small muted">Current follow-up: ${l.next_follow_up || 'none'}</p></div>
+
+    <div class="card"><h3>Site visit</h3>
+      <div class="row"><input type="datetime-local" id="sv" value="${l.site_visit_at ? l.site_visit_at.slice(0,16) : ''}" style="max-width:260px">
+        <button class="sm" id="svsave">Save visit</button></div></div>
+
+    <div class="card"><h3>Property interest</h3>
+      ${prop ? `<p><b>${esc(prop.title)}</b> (${esc(prop.code)}) - ${esc(prop.project || '')} ${esc(prop.block || '')} - ${money(prop.price)} - ${esc(prop.status)}</p>` : '<p class="muted">No property linked yet.</p>'}
+      <div class="row"><select id="pl" style="max-width:380px"><option value="">Choose property</option>
+        ${avail.map(p => `<option value="${p.id}" ${p.id === l.property_id ? 'selected' : ''}>${esc(p.title)} (${esc(p.code)}) ${money(p.price)}</option>`).join('')}</select>
+        <button class="sm" id="plsave">Link</button></div></div>
+
+    <div class="card"><h3>Booking and installments</h3>
+      ${bk ? bookingView(bk, insData || []) : bookForm(l, prop)}</div>
+
+    <div class="card"><h3>Activity</h3>
+      <div class="row"><input id="note" placeholder="e.g. Called, interested in 10 Marla, visit Sunday" style="max-width:600px">
+        <button class="sm" id="addnote">Add note</button></div>
+      ${(acts || []).map(a => `<div class="small" style="padding:8px 0;border-bottom:1px solid var(--line)">
+        <b>${esc(a.kind)}</b> - ${new Date(a.created_at).toLocaleString('en-PK')}<br>${esc(a.note)}</div>`).join('') || '<p class="muted">No activity yet.</p>'}
+    </div>`;
+
+  document.querySelectorAll('[data-st]').forEach(b => b.onclick = async () => {
+    if (await upd(l.id, { stage: b.dataset.st })) { await logAct(l.id, 'stage', 'Moved to ' + stageLabel(b.dataset.st)); route(); }
+  });
+  document.querySelectorAll('[data-fu]').forEach(b => b.onclick = async () => {
+    const n = Number(b.dataset.fu);
+    if (await upd(l.id, { next_follow_up: n ? addDays(n) : null })) route();
+  });
+  $('#fusave').onclick = async () => { if (await upd(l.id, { next_follow_up: val('fudate') || null })) route(); };
+  $('#svsave').onclick = async () => {
+    const v = val('sv');
+    if (await upd(l.id, { site_visit_at: v ? new Date(v).toISOString() : null })) {
+      if (v) await logAct(l.id, 'visit', 'Site visit set for ' + v.replace('T',' '));
+      route();
+    }
+  };
+  $('#plsave').onclick = async () => { if (await upd(l.id, { property_id: val('pl') || null })) route(); };
+  $('#ed').onclick = () => leadForm(l);
+  $('#addnote').onclick = async () => {
+    const n = val('note').trim(); if (!n) return;
+    await logAct(l.id, 'note', n); route();
+  };
+  if (!bk) $('#bkgo').onclick = () => bookLead(l, prop);
+  document.querySelectorAll('[data-pay]').forEach(b => b.onclick = async () => {
+    const { error } = await sb.from('installments').update({ paid: true, paid_on: today() }).eq('id', b.dataset.pay);
+    if (error) return toast(error.message);
+    route();
+  });
+}
+
+function bookForm(l, prop){
+  const price = prop ? prop.price : (l.budget || '');
+  return `<p class="muted small">Not booked yet. Fill this to create a booking and a payment plan.</p>
+    <div class="grid2">
+      <div><label>Sale price (PKR)</label><input id="bk_price" type="number" value="${price || ''}"></div>
+      <div><label>Down payment (PKR)</label><input id="bk_down" type="number" value="0"></div>
+      <div><label>Number of installments</label><input id="bk_n" type="number" value="12"></div>
+      <div><label>First installment date</label><input id="bk_first" type="date" value="${addDays(30)}"></div>
+      <div><label>Agent commission (%)</label><input id="bk_com" type="number" value="0"></div>
+    </div>
+    <button id="bkgo">Book and create plan</button>`;
+}
+
+function bookingView(bk, ins){
+  const t = today();
+  const paid = ins.filter(i => i.paid).reduce((s,i) => s + Number(i.amount), 0);
+  return `<p>Price <b>${money(bk.price)}</b> - Paid <b>${money(paid)}</b> - Balance <b>${money(bk.price - paid)}</b>
+      - Commission ${bk.commission_pct}%</p>
+    <table><tr><th>Due</th><th>Amount</th><th>Status</th><th></th></tr>
+    ${ins.map(i => `<tr><td>${i.due_date}</td><td>${money(i.amount)}</td>
+      <td>${i.paid ? '<span class="badge s-booked">Paid</span>' : i.due_date < t ? '<span class="badge s-lost">Overdue</span>' : '<span class="badge">Due</span>'}</td>
+      <td>${i.paid ? '' : `<button class="sm" data-pay="${i.id}">Mark paid</button>`}</td></tr>`).join('')}
+    </table>`;
+}
+
+async function bookLead(l, prop){
+  const price = Number(val('bk_price')) || 0, down = Number(val('bk_down')) || 0;
+  const n = Math.max(1, Number(val('bk_n')) || 1), first = val('bk_first'), pct = Number(val('bk_com')) || 0;
+  if (!price || !first) return toast('Price and first installment date are needed');
+  if (down > price) return toast('Down payment is more than the price');
+  const { data: bk, error } = await sb.from('bookings').insert({
+    agency_id: S.profile.agency_id, lead_id: l.id, property_id: l.property_id || null,
+    agent_id: l.agent_id, price, commission_pct: pct }).select().single();
+  if (error) return toast(error.message);
+  const rest = price - down, per = Math.floor(rest / n), rows = [];
+  if (down > 0) rows.push({ agency_id: S.profile.agency_id, booking_id: bk.id, due_date: today(), amount: down, paid: true, paid_on: today() });
+  for (let i = 0; i < n; i++){
+    rows.push({ agency_id: S.profile.agency_id, booking_id: bk.id, due_date: addMonths(first, i),
+      amount: i === n - 1 ? rest - per * (n - 1) : per });
+  }
+  const r = await sb.from('installments').insert(rows);
+  if (r.error) return toast(r.error.message);
+  if (l.property_id) await sb.from('properties').update({ status: 'Booked' }).eq('id', l.property_id);
+  if (await upd(l.id, { stage: 'booked' })){
+    await logAct(l.id, 'booking', 'Booked for ' + money(price) + ', ' + n + ' installments');
+    toast('Booked'); route();
+  }
+}
+
+/* ---------- properties (inventory + CSV) ---------- */
+let pFilter = { status: '', type: '', q: '' };
+const PROP_HEAD = ['code','title','type','status','project','block','city','size','price_pkr','owner_phone','notes'];
+
+async function renderProperties(){
+  shell('properties');
+  const { data } = await sb.from('properties').select('*').order('title');
+  const all = data || [];
+  const P = all.filter(p => (!pFilter.status || p.status === pFilter.status) && (!pFilter.type || p.type === pFilter.type)
+    && (!pFilter.q || (p.title + ' ' + (p.project || '') + ' ' + p.code).toLowerCase().includes(pFilter.q)));
+  const owner = S.profile.role === 'owner';
+  const byId = Object.fromEntries(P.map(p => [p.id, p]));
+  $('#main').innerHTML = `<div class="row"><h1>Properties (${P.length})</h1>
+      <div class="row"><button id="pa">+ Add property</button><button class="ghost" id="pi">Import CSV</button>
+        <button class="ghost" id="pe">Export CSV</button><button class="ghost" id="pt">Get CSV template</button></div></div>
+    <input type="file" id="pfile" accept=".csv" hidden>
+    <div class="row">
+      <select id="fs" style="max-width:200px"><option value="">All status</option>${opts(PSTAT, pFilter.status)}</select>
+      <select id="ft" style="max-width:200px"><option value="">All types</option>${opts(PTYPES, pFilter.type)}</select>
+      <input id="fq" placeholder="Search" value="${esc(pFilter.q)}" style="max-width:260px"></div>
+    <div class="card" style="overflow:auto"><table>
+      <tr><th>Code</th><th>Title</th><th>Project / block</th><th>Size</th><th>Price</th><th>Status</th><th></th></tr>
+      ${P.map(p => `<tr><td>${esc(p.code)}</td>
+        <td>${esc(p.title)}<div class="small muted">${esc(p.type)} ${esc(p.city || '')}</div></td>
+        <td>${esc(p.project || '')} ${esc(p.block || '')}</td><td>${esc(p.size || '')}</td><td>${money(p.price)}</td>
+        <td><select data-pst="${p.id}" style="margin:0;width:auto">${opts(PSTAT, p.status)}</select></td>
+        <td><button class="ghost sm" data-ep="${p.id}">Edit</button> ${owner ? `<button class="ghost sm" data-dp="${p.id}">Delete</button>` : ''}</td></tr>`).join('')}
+      </table>${P.length ? '' : '<p class="muted">No properties yet. Add one, or import a CSV.</p>'}</div>`;
+
+  $('#fs').onchange = e => { pFilter.status = e.target.value; renderProperties(); };
+  $('#ft').onchange = e => { pFilter.type = e.target.value; renderProperties(); };
+  $('#fq').onchange = e => { pFilter.q = e.target.value.trim().toLowerCase(); renderProperties(); };
+  $('#pa').onclick = () => propertyForm(null);
+  $('#pi').onclick = () => $('#pfile').click();
+  $('#pfile').onchange = e => { const f = e.target.files[0]; if (f) f.text().then(importProperties); };
+  $('#pt').onclick = () => download('properties-template.csv', csvText([PROP_HEAD,
+    ['P-001','10 Marla House','House','Available','Awan Town','Block A','Lahore','10 Marla',15000000,'03001234567','Corner plot'],
+    ['P-002','5 Marla Plot','Plot','Available','Park View','Phase 2','Lahore','5 Marla',4500000,'03007654321','Near main road']]));
+  $('#pe').onclick = () => download('properties.csv', csvText([PROP_HEAD, ...all.map(p =>
+    [p.code, p.title, p.type, p.status, p.project, p.block, p.city, p.size, p.price, p.owner_phone, p.notes])]));
+  document.querySelectorAll('[data-pst]').forEach(s => s.onchange = async () => {
+    const { error } = await sb.from('properties').update({ status: s.value }).eq('id', s.dataset.pst);
+    if (error) toast(error.message); else toast('Status updated');
+  });
+  document.querySelectorAll('[data-ep]').forEach(b => b.onclick = () => propertyForm(byId[b.dataset.ep]));
+  document.querySelectorAll('[data-dp]').forEach(b => b.onclick = async () => {
+    if (!confirm('Delete this property? This cannot be undone.')) return;
+    const { error } = await sb.from('properties').delete().eq('id', b.dataset.dp);
+    if (error) toast(error.message); else renderProperties();
+  });
+}
+
+async function importProperties(text){
+  const rows = parseCSV(text);
+  if (rows.length < 2) return toast('The CSV file is empty');
+  const head = rows[0].map(h => h.trim().toLowerCase().replace(/\s+/g,'_'));
+  if (head.indexOf('title') < 0) return toast('CSV must have a "title" column. Use the template.');
+  const map = new Map();
+  for (const r of rows.slice(1)){
+    const g = k => { const i = head.indexOf(k); return i >= 0 ? (r[i] || '').trim() : ''; };
+    const title = g('title'); if (!title) continue;
+    const code = g('code') || ('P-' + Math.random().toString(36).slice(2,7).toUpperCase());
+    map.set(code, { agency_id: S.profile.agency_id, code, title, type: g('type') || 'Plot', status: g('status') || 'Available',
+      project: g('project') || null, block: g('block') || null, city: g('city') || null, size: g('size') || null,
+      price: Number(g('price_pkr').replace(/,/g,'')) || null, owner_phone: g('owner_phone') || null, notes: g('notes') || null });
+  }
+  const items = [...map.values()];
+  if (!items.length) return toast('No valid rows found');
+  const { error } = await sb.from('properties').upsert(items, { onConflict: 'agency_id,code' });
+  if (error) return toast(error.message);
+  toast('Imported ' + items.length + ' properties');
+  renderProperties();
+}
+
+function propertyForm(p){
+  const v = p || {};
+  const m = modal(`<h3>${p ? 'Edit property' : 'Add property'}</h3>
+    <label>Title</label><input id="p_title" value="${esc(v.title)}" placeholder="10 Marla House">
+    <div class="grid2">
+      <div><label>Code</label><input id="p_code" value="${esc(v.code)}" placeholder="auto if empty"></div>
+      <div><label>Type</label><select id="p_type">${opts(PTYPES, v.type || 'Plot')}</select></div>
+      <div><label>Status</label><select id="p_status">${opts(PSTAT, v.status || 'Available')}</select></div>
+      <div><label>Price (PKR)</label><input id="p_price" type="number" value="${v.price || ''}"></div>
+      <div><label>Project / society</label><input id="p_project" value="${esc(v.project)}"></div>
+      <div><label>Block / phase</label><input id="p_block" value="${esc(v.block)}"></div>
+      <div><label>City</label><input id="p_city" value="${esc(v.city)}"></div>
+      <div><label>Size</label><input id="p_size" value="${esc(v.size)}" placeholder="10 Marla"></div>
+      <div><label>Owner phone</label><input id="p_owner" value="${esc(v.owner_phone)}"></div>
+    </div>
+    <label>Notes</label><textarea id="p_notes" rows="2">${esc(v.notes)}</textarea>
+    <div class="row"><button id="p_save">Save</button><button class="ghost" id="p_cancel">Cancel</button></div>`);
+  $('#p_cancel').onclick = () => m.close();
+  $('#p_save').onclick = async () => {
+    const title = val('p_title').trim(); if (!title) return toast('Title is needed');
+    const row = { title, code: val('p_code').trim() || ('P-' + Math.random().toString(36).slice(2,7).toUpperCase()),
+      type: val('p_type'), status: val('p_status'), price: Number(val('p_price')) || null, project: val('p_project').trim() || null,
+      block: val('p_block').trim() || null, city: val('p_city').trim() || null, size: val('p_size').trim() || null,
+      owner_phone: val('p_owner').trim() || null, notes: val('p_notes').trim() || null };
+    const r = p ? await sb.from('properties').update(row).eq('id', p.id)
+                : await sb.from('properties').insert({ ...row, agency_id: S.profile.agency_id });
+    if (r.error) return toast(r.error.message);
+    m.close(); toast('Saved'); renderProperties();
+  };
+}
+
+/* ---------- bookings & payments ---------- */
+async function renderBookings(){
+  shell('bookings');
+  const [{ data: ins }, { data: bks }, { data: lds }] = await Promise.all([
+    sb.from('installments').select('*').order('due_date'),
+    sb.from('bookings').select('*'),
+    sb.from('leads').select('id,name,phone')
+  ]);
+  const I = ins || [], B = new Map((bks || []).map(b => [b.id, b])), Ld = new Map((lds || []).map(l => [l.id, l]));
+  const t = today(), mo = t.slice(0,8) + '01', w = addDays(7);
+  const sum = a => a.reduce((s,x) => s + Number(x.amount || 0), 0);
+  const unpaid = I.filter(i => !i.paid);
+  const overdue = unpaid.filter(i => i.due_date < t);
+  const next = unpaid.filter(i => i.due_date >= t && i.due_date <= w);
+  const collected = I.filter(i => i.paid && (i.paid_on || '') >= mo);
+  const rowHtml = i => {
+    const b = B.get(i.booking_id), l = b && Ld.get(b.lead_id);
+    const msg = `Assalam o Alaikum ${l ? l.name : ''}, your installment of PKR ${i.amount} is due on ${i.due_date}. Thank you.`;
+    return `<tr><td>${esc(l ? l.name : '-')}</td><td>${i.due_date}</td><td>${money(i.amount)}</td>
+      <td>${i.due_date < t ? '<span class="badge s-lost">Overdue</span>' : '<span class="badge">Due</span>'}</td>
+      <td><a class="btn wa sm" target="_blank" href="${waLink(l && l.phone)}?text=${encodeURIComponent(msg)}">Remind</a>
+        <button class="sm" data-pay="${i.id}">Mark paid</button></td></tr>`;
+  };
+  $('#main').innerHTML = `<h1>Bookings and payments</h1>
+    <div class="grid">
+      <div class="card stat"><span class="muted">Overdue</span><b class="red">${money(sum(overdue))}</b><span class="small muted">${overdue.length} installment(s)</span></div>
+      <div class="card stat"><span class="muted">Due in 7 days</span><b>${money(sum(next))}</b><span class="small muted">${next.length} installment(s)</span></div>
+      <div class="card stat"><span class="muted">Collected this month</span><b>${money(sum(collected))}</b></div>
+      <div class="card stat"><span class="muted">Active bookings</span><b>${(bks || []).length}</b></div>
+    </div>
+    <h2>Overdue and upcoming</h2>
+    <div class="card" style="overflow:auto"><table>
+      <tr><th>Client</th><th>Due</th><th>Amount</th><th>Status</th><th></th></tr>
+      ${[...overdue, ...next].map(rowHtml).join('') || '<tr><td colspan="5" class="muted">Nothing due in the next 7 days.</td></tr>'}
+    </table></div>
+    <p class="small muted">Open a client from Leads to see the full payment plan.</p>`;
+  document.querySelectorAll('[data-pay]').forEach(b => b.onclick = async () => {
+    const { error } = await sb.from('installments').update({ paid: true, paid_on: today() }).eq('id', b.dataset.pay);
+    if (error) toast(error.message); else renderBookings();
+  });
+}
+
+/* ---------- team (owner) ---------- */
+async function renderTeam(){
+  shell('team');
+  const { data: ls } = await sb.from('leads').select('agent_id');
+  const counts = {}; (ls || []).forEach(l => counts[l.agent_id] = (counts[l.agent_id] || 0) + 1);
+  $('#main').innerHTML = `<h1>Team</h1>
+    <div class="card"><h3>Add an agent</h3>
+      <p class="muted">The agent creates his own account on this app (name, email and password), then enters the invite code below.
+        You never see or set an agent's password.</p>
+      <label>Invite code</label>
+      <div class="row"><input value="${esc(S.agency.invite_code)}" readonly style="max-width:260px">
+        <button class="ghost sm" id="cp">Copy</button><button class="ghost sm" id="rc">Make new code</button></div>
+      <p class="small muted">Making a new code stops the old one from working.</p></div>
+    <div class="card" style="overflow:auto"><table>
+      <tr><th>Name</th><th>Role</th><th>Leads</th><th>Status</th><th></th></tr>
+      ${S.team.map(t => `<tr><td>${esc(t.full_name)}</td><td>${t.role}</td><td>${counts[t.id] || 0}</td>
+        <td>${t.active ? 'Active' : 'Disabled'}</td>
+        <td>${t.id === S.user.id ? 'You' : `<button class="ghost sm" data-tog="${t.id}" data-to="${t.active ? 0 : 1}">${t.active ? 'Disable' : 'Enable'}</button>`}</td></tr>`).join('')}
+    </table></div>`;
+  $('#cp').onclick = () => { navigator.clipboard.writeText(S.agency.invite_code); toast('Copied'); };
+  $('#rc').onclick = async () => {
+    if (!confirm('Make a new invite code? The old code will stop working.')) return;
+    const code = [...crypto.getRandomValues(new Uint8Array(4))].map(b => b.toString(16).padStart(2,'0')).join('');
+    const { error } = await sb.from('agencies').update({ invite_code: code }).eq('id', S.agency.id);
+    if (error) toast(error.message); else route();
+  };
+  document.querySelectorAll('[data-tog]').forEach(b => b.onclick = async () => {
+    const { error } = await sb.from('profiles').update({ active: b.dataset.to === '1' }).eq('id', b.dataset.tog);
+    if (error) toast(error.message); else renderTeam();
+  });
+}
+
+/* ---------- reports (owner) ---------- */
+async function renderReports(){
+  shell('reports');
+  const [{ data: L }, { data: B }, { data: I }] = await Promise.all([
+    sb.from('leads').select('*'), sb.from('bookings').select('*'), sb.from('installments').select('*')]);
+  const leads = L || [], bks = B || [], ins = I || [];
+  const total = leads.filter(l => l.stage !== 'lost').length || 1;
+  const funnel = STAGES.filter(s => s[0] !== 'lost').map(([k,t]) => {
+    const c = leads.filter(l => l.stage === k).length;
+    return `<div style="margin-bottom:10px"><div class="row small"><span>${t}</span><b>${c}</b></div>
+      <div class="bar"><i style="width:${Math.round(c / total * 100)}%"></i></div></div>`;
+  }).join('');
+  const sources = [...new Set(leads.map(l => l.source || 'Other'))].map(s => {
+    const ls = leads.filter(l => (l.source || 'Other') === s), bk = ls.filter(l => l.stage === 'booked').length;
+    return `<tr><td>${esc(s)}</td><td>${ls.length}</td><td>${bk}</td><td>${ls.length ? Math.round(bk / ls.length * 100) : 0}%</td></tr>`;
+  }).join('');
+  const agents = S.team.map(t => {
+    const ls = leads.filter(l => l.agent_id === t.id), bs = bks.filter(b => b.agent_id === t.id);
+    const sales = bs.reduce((s,b) => s + Number(b.price || 0), 0);
+    const comm = bs.reduce((s,b) => s + Number(b.price || 0) * Number(b.commission_pct || 0) / 100, 0);
+    return `<tr><td>${esc(t.full_name)}</td><td>${ls.length}</td><td>${bs.length}</td><td>${money(sales)}</td><td>${money(comm)}</td></tr>`;
+  }).join('');
+  const months = [];
+  for (let i = 5; i >= 0; i--){
+    const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - i);
+    const k = ymd(d).slice(0,7);
+    months.push([k.slice(5) + '/' + k.slice(0,4), ins.filter(x => x.paid && (x.paid_on || '').startsWith(k)).reduce((s,x) => s + Number(x.amount || 0), 0)]);
+  }
+  const mx = Math.max(1, ...months.map(m => m[1]));
+  $('#main').innerHTML = `<h1>Reports</h1>
+    <div class="grid2">
+      <div class="card"><h3>Pipeline</h3>${funnel}<p class="small muted">Lost leads: ${leads.filter(l => l.stage === 'lost').length}</p></div>
+      <div class="card"><h3>Money collected (last 6 months)</h3>
+        ${months.map(([k,v]) => `<div style="margin-bottom:8px"><div class="row small"><span>${k}</span><b>${money(v)}</b></div>
+          <div class="bar"><i style="width:${Math.round(v / mx * 100)}%"></i></div></div>`).join('')}</div>
+    </div>
+    <div class="card" style="overflow:auto"><h3>Which source brings buyers</h3>
+      <table><tr><th>Source</th><th>Leads</th><th>Booked</th><th>Rate</th></tr>${sources}</table></div>
+    <div class="card" style="overflow:auto"><h3>Agent performance</h3>
+      <table><tr><th>Agent</th><th>Leads</th><th>Bookings</th><th>Sales</th><th>Commission</th></tr>${agents}</table></div>`;
+}
+
+/* ---------- settings (owner) ---------- */
+function renderSettings(){
+  shell('settings');
+  const link = `${location.origin}${location.pathname}#/form/${S.agency.form_code}`;
+  $('#main').innerHTML = `<h1>Settings</h1>
+    <div class="card"><h3>Agency name</h3>
+      <input id="an" value="${esc(S.agency.name)}"><button id="ans">Save name</button></div>
+    <div class="card"><h3>Website enquiry form</h3>
+      <p class="muted">Put this link on your website, Facebook or WhatsApp. Enquiries arrive as new leads with source "Website form".</p>
+      <input readonly id="fl" value="${esc(link)}"><button class="ghost" id="cl">Copy link</button></div>
+    <div class="card"><h3>Your account</h3>
+      <p>${esc(S.profile.full_name)} - ${S.profile.role}</p>
+      <button class="ghost" id="pw">Change password</button></div>`;
+  $('#ans').onclick = async () => {
+    const name = val('an').trim(); if (!name) return;
+    const { error } = await sb.from('agencies').update({ name }).eq('id', S.agency.id);
+    if (error) toast(error.message); else { toast('Saved'); route(); }
+  };
+  $('#cl').onclick = () => { navigator.clipboard.writeText(link); toast('Link copied'); };
+  $('#pw').onclick = async () => {
+    const pw = prompt('New password (6+ characters):'); if (!pw) return;
+    if (pw.length < 6) return toast('Too short');
+    const { error } = await sb.auth.updateUser({ password: pw });
+    toast(error ? error.message : 'Password changed');
+  };
+}
+
+/* ---------- public enquiry form (no login) ---------- */
+function renderPublicForm(code){
+  $('#app').innerHTML = `<div class="card auth" id="pf"><h2>Send your enquiry</h2>
+    <p class="muted">Leave your details and our team will contact you soon.</p>
+    <label>Your name</label><input id="p_name">
+    <label>Phone (WhatsApp)</label><input id="p_phone" type="tel">
+    <label>Budget (PKR)</label><input id="p_budget" type="number">
+    <label>Looking for</label><select id="p_look">${opts(PTYPES, 'Plot')}</select>
+    <label>Preferred area</label><input id="p_area">
+    <label>Message</label><textarea id="p_msg" rows="3"></textarea>
+    <button id="p_go" style="width:100%">Send enquiry</button></div>`;
+  $('#p_go').onclick = async () => {
+    const payload = { p_form_code: code, p_name: val('p_name').trim(), p_phone: val('p_phone'),
+      p_budget: Number(val('p_budget')) || null, p_looking_for: val('p_look'), p_area: val('p_area').trim(), p_msg: val('p_msg').trim() };
+    if (!payload.p_name || payload.p_phone.replace(/\D/g,'').length < 7) return toast('Name and a valid phone are needed');
+    const { data, error } = await sb.rpc('public_submit_lead', payload);
+    if (error || data !== 'ok') return toast('This form link is not valid. Please contact the agency.');
+    $('#pf').innerHTML = '<h2>Thank you</h2><p>We received your details and will be in touch soon.</p>';
+  };
+}
+
+/* ---------- start ---------- */
+route();
+</script>
+</body>
+</html>
